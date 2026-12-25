@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
@@ -17,10 +18,10 @@
           },
           colors: {
             rdu: {
-              bg: "#090d14",
-              surface: "#111827",
-              card: "#151e2e",
-              border: "#243045",
+              bg: "#0b0f14",
+              surface: "#10161e",
+              card: "#131922",
+              border: "#222c3b",
               crimson: "#e11d48",
               emerald: "#10b981",
               gold: "#f59e0b"
@@ -36,18 +37,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     body {
-      background-color: #090d14;
-      color: #f1f5f9;
+      background-color: #0b0f14;
+      color: #f8fafc;
       font-family: "Inter", system-ui, -apple-system, sans-serif;
     }
-    /* Subtle scrollbar for tables & modals */
+    /* Custom subtle scrollbars */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #090d14; }
-    ::-webkit-scrollbar-thumb { background: #243045; border-radius: 9999px; }
+    ::-webkit-scrollbar-track { background: #0b0f14; }
+    ::-webkit-scrollbar-thumb { background: #222c3b; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .tab-btn.active {
-      background: linear-gradient(135deg, rgba(225, 29, 72, 0.2), rgba(245, 158, 11, 0.14));
-      border-color: rgba(245, 158, 11, 0.55);
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.22), rgba(245, 158, 11, 0.16));
+      border-color: rgba(245, 158, 11, 0.6);
       color: #ffffff;
     }
     .fade-in {
@@ -61,28 +64,28 @@
 </head>
 <body class="min-h-screen flex flex-col bg-rdu-bg text-slate-100 antialiased selection:bg-rdu-crimson selection:text-white">
 
-  <!-- Runtime Error Banner (hidden unless an error occurs) -->
-  <div id="rdu-error-banner" class="hidden bg-rdu-crimson/95 text-white px-4 py-3 text-xs sm:text-sm font-semibold border-b border-rose-400/40">
+  <!-- Dismissible Runtime Error Banner -->
+  <div id="rdu-error-banner" class="hidden bg-rdu-crimson text-white px-4 py-3 text-xs sm:text-sm font-semibold border-b border-rose-400/50">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-      <div id="rdu-error-text">An unexpected error occurred while rendering the page.</div>
+      <div id="rdu-error-text">An unexpected runtime error occurred.</div>
       <button type="button" id="rdu-error-dismiss" class="px-2.5 py-1 rounded-lg bg-black/25 hover:bg-black/40 text-xs font-bold shrink-0">Dismiss</button>
     </div>
   </div>
 
   <!-- Sticky Header & Navigation -->
-  <header class="sticky top-0 z-40 border-b border-rdu-border/80 bg-rdu-bg/90 backdrop-blur-md">
+  <header class="sticky top-0 z-40 border-b border-rdu-border/80 bg-rdu-bg/95 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Top Brand Bar -->
+      <!-- Brand Row -->
       <div class="flex items-center justify-between h-16">
         <div class="flex items-center gap-3">
           <!-- Custom Inline SVG Dartboard Crest -->
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rdu-crimson via-rose-700 to-rdu-gold p-[2px] shadow-lg shadow-rdu-crimson/20 shrink-0">
             <div class="w-full h-full rounded-[10px] bg-rdu-surface flex items-center justify-center">
               <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <circle cx="12" cy="12" r="9.5" stroke="#f59e0b" stroke-width="1.5"/>
-                <circle cx="12" cy="12" r="6" stroke="#10b981" stroke-width="1.5"/>
-                <circle cx="12" cy="12" r="2.2" fill="#e11d48"/>
-                <path d="M16.5 7.5L21 3M21 3H17.5M21 3V6.5" stroke="#f8fafc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="12" r="9.5" stroke="#f59e0b" stroke-width="1.5" />
+                <circle cx="12" cy="12" r="6" stroke="#10b981" stroke-width="1.5" />
+                <circle cx="12" cy="12" r="2.2" fill="#e11d48" />
+                <path d="M16.5 7.5L21 3M21 3H17.5M21 3V6.5" stroke="#f8fafc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </div>
           </div>
@@ -104,22 +107,20 @@
         </div>
       </div>
 
-      <!-- Season Switcher Bar -->
+      <!-- Season Switcher Row -->
       <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-rdu-border/50 mb-3">
         <div class="flex items-center gap-2">
           <label for="season-select" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Season</label>
           <select id="season-select" class="px-3 py-1.5 rounded-xl bg-rdu-surface border border-rdu-border text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-rdu-gold">
-            <option value="2026">Winter 2026 (Archive)</option>
+            <option value="2026" selected>Winter 2026 (Archive)</option>
             <option value="2027">Spring 2027 (Demo &mdash; Live Scorecard Engine)</option>
           </select>
         </div>
-        <span id="season-status-pill" class="text-[11px] font-semibold text-slate-400">Viewing Winter 2026 Archive &bull; Ends Dec 2026 &bull; Static 87-player leaderboard</span>
-      </div>
-        <span id="season-status-pill" class="text-[11px] font-semibold text-slate-400">Viewing 2026 Archive &bull; Static 87-player leaderboard</span>
+        <span id="season-status-pill" class="text-[11px] font-semibold text-slate-400">Two seasons per year: Spring &amp; Winter (named after when they end)</span>
       </div>
 
       <!-- 5 Navigation Tabs -->
-      <nav class="flex items-center gap-2 pb-3 overflow-x-auto no-scrollbar" aria-label="Primary Tabs">
+      <nav class="flex items-center gap-2 pb-3 overflow-x-auto no-scrollbar" aria-label="Primary Navigation">
         <button type="button" data-tab="league" class="tab-btn active shrink-0 px-4 py-2 rounded-xl border border-rdu-border bg-rdu-surface text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:border-slate-500 transition">
           League Table
         </button>
@@ -139,7 +140,7 @@
     </div>
   </header>
 
-  <!-- Main Content Container -->
+  <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
     <!-- TAB 1: LEAGUE TABLE -->
@@ -148,7 +149,7 @@
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-rdu-gold">Auto-Calculated Standings</span>
           <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white mt-1">League Table</h1>
-          <p class="text-sm text-slate-400 mt-1">Calculated strictly from all 14 League Match weeks (25-Aug to 08-Dec). Cup matches are excluded. Sorted by Points, Leg Difference (LF&minus;LA), then Legs For.</p>
+          <p class="text-sm text-slate-400 mt-1">Calculated strictly from League Matches (Cup matches excluded). Sorted by Points, Leg Difference (LF&minus;LA), then Legs For.</p>
         </div>
         <button type="button" id="jump-to-fixtures" class="inline-flex items-center gap-2 self-start md:self-auto px-4 py-2.5 rounded-xl bg-rdu-surface border border-rdu-border hover:border-rdu-gold/60 text-xs font-bold uppercase tracking-wider text-rdu-gold transition">
           View Match Results &rarr;
@@ -175,12 +176,12 @@
         </div>
       </div>
 
-      <!-- Standings Table Card -->
+      <!-- Standings Table -->
       <div class="bg-rdu-card border border-rdu-border rounded-2xl overflow-hidden shadow-xl">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse min-w-[680px]">
             <thead>
-              <tr class="bg-rdu-surface/90 border-b border-rdu-border text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <tr class="bg-rdu-surface border-b border-rdu-border text-[11px] font-bold uppercase tracking-wider text-slate-400">
                 <th class="py-3.5 px-4 text-center w-14">Pos</th>
                 <th class="py-3.5 px-4">Team</th>
                 <th class="py-3.5 px-3 text-center">P</th>
@@ -197,7 +198,7 @@
           </table>
         </div>
 
-        <!-- Scoring System Legend -->
+        <!-- Scoring Legend -->
         <div class="px-4 sm:px-6 py-4 bg-rdu-surface/80 border-t border-rdu-border flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
           <div class="flex flex-wrap items-center gap-4">
             <div class="flex items-center gap-2">
@@ -223,15 +224,13 @@
 
     <!-- TAB 2: FIXTURES & RESULTS -->
     <section id="tab-fixtures" class="tab-panel hidden fade-in">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-rdu-gold">RDU Schedule</span>
-          <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white mt-1">Fixtures &amp; Results</h1>
-          <p class="text-sm text-slate-400 mt-1">Complete League, Cup, and Top 8 Battle schedule. Winter 2026 Cup Final: Greyfriar 6&ndash;2 Butler.</p>
-        </div>
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-rdu-gold">RDU Schedule</span>
+        <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white mt-1">Fixtures &amp; Results</h1>
+        <p id="fixtures-subtitle" class="text-sm text-slate-400 mt-1">Click any match card to inspect the match scorecard (live 6 singles + 3 doubles in Spring 2027 Demo).</p>
       </div>
 
-      <!-- Filter Controls -->
+      <!-- Filters -->
       <div class="bg-rdu-card border border-rdu-border rounded-2xl p-4 mb-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div>
           <label for="filter-comp" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Competition</label>
@@ -256,28 +255,26 @@
         </div>
       </div>
 
-      <!-- Fixtures List -->
+      <!-- Fixtures List Container -->
       <div id="fixtures-container" class="space-y-6"></div>
     </section>
 
     <!-- TAB 3: INDIVIDUAL LEADERBOARD -->
     <section id="tab-leaderboard" class="tab-panel hidden fade-in">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-rdu-gold">As of 08/12/26</span>
-          <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white mt-1">Individual Leaderboard</h1>
-          <p class="text-sm text-slate-400 mt-1">All 87 registered Reading Darts Union players ranked by total individual points. Top 8 qualify for the end-of-season Top 8 Battle.</p>
-        </div>
+      <div class="mb-6">
+        <span id="leaderboard-badge" class="text-xs font-bold uppercase tracking-widest text-rdu-gold">As of 08/12/26</span>
+        <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white mt-1">Individual Leaderboard</h1>
+        <p id="leaderboard-subtitle" class="text-sm text-slate-400 mt-1">All 87 registered Reading Darts Union players ranked by total points. Top 8 qualify for the end-of-season Top 8 Battle.</p>
       </div>
 
-      <!-- Top 8 Battle Highlight Card -->
+      <!-- Top 8 Battle Qualifiers Highlight Card -->
       <div class="bg-gradient-to-br from-rdu-card via-rdu-surface to-rdu-card border border-rdu-gold/40 rounded-2xl p-4 sm:p-5 mb-6 shadow-lg shadow-rdu-gold/5">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div class="flex items-center gap-2.5">
             <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-rdu-gold/15 border border-rdu-gold/40 text-[10px] font-black uppercase tracking-wider text-rdu-gold">Top 8 Battle</span>
             <h2 class="text-base sm:text-lg font-black text-white">End-of-Season Qualifiers</h2>
           </div>
-          <span class="text-xs font-semibold text-rdu-emerald">Qualified for Top 8 Battle</span>
+          <span class="text-xs font-semibold text-rdu-emerald">Cutoff after 8th place</span>
         </div>
         <div id="top8-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
       </div>
@@ -300,14 +297,7 @@
       <div class="bg-rdu-card border border-rdu-border rounded-2xl overflow-hidden shadow-xl">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse min-w-[600px]">
-            <thead id="leaderboard-head">
-              <tr class="bg-rdu-surface/90 border-b border-rdu-border text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                <th class="py-3.5 px-4 text-center w-16">Rank</th>
-                <th class="py-3.5 px-4">Player</th>
-                <th class="py-3.5 px-4">Team</th>
-                <th class="py-3.5 px-4 text-right text-rdu-gold w-28">Points</th>
-              </tr>
-            </thead>
+            <thead id="leaderboard-head"></thead>
             <tbody id="leaderboard-body" class="divide-y divide-rdu-border/60 text-sm"></tbody>
           </table>
         </div>
@@ -318,27 +308,37 @@
     <!-- TAB 4: MEET THE TEAMS -->
     <section id="tab-teams" class="tab-panel hidden fade-in">
       <div class="mb-6">
-        <span class="text-xs font-bold uppercase tracking-widest text-rdu-gold">Clubs &amp; Venues</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-rdu-gold">Clubs, Captains &amp; Venues</span>
         <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white mt-1">Meet the Teams</h1>
-        <p class="text-sm text-slate-400 mt-1">All 8 Reading Darts Union teams, their home pubs across Reading &amp; Caversham, and full squad lists. Click any team card to view their squad.</p>
+        <p class="text-sm text-slate-400 mt-1">All 8 Reading Darts Union teams across Reading &amp; Caversham. Click any team card to open their full squad modal and Google Maps directions.</p>
       </div>
-
       <div id="teams-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
     </section>
 
     <!-- TAB 5: HISTORY -->
     <section id="tab-history" class="tab-panel hidden fade-in">
       <div class="mb-6">
-        <span class="text-xs font-bold uppercase tracking-widest text-rdu-gold">Hall of Champions</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-rdu-gold">Roll of Honour</span>
         <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white mt-1">History &amp; Roll of Honour</h1>
-        <p class="text-sm text-slate-400 mt-1">Archive of Reading Darts Union League Champions, Cup Winners, and Top 8 Battle Champions. Easily editable inside <code class="px-1.5 py-0.5 rounded bg-rdu-surface border border-rdu-border text-rdu-gold text-xs">historyData</code>.</p>
-        <div class="mt-3 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-rdu-surface border border-rdu-border text-xs text-slate-300">
-          <span class="w-2 h-2 rounded-full bg-rdu-gold shrink-0"></span>
-          <span>RDU runs <strong class="text-white">two seasons each calendar year</strong>: <strong class="text-rdu-emerald">Spring</strong> and <strong class="text-rdu-gold">Winter</strong> (named after when they finish).</span>
-        </div>
+        <p class="text-sm text-slate-400 mt-1">Reading Darts Union runs two seasons per calendar year: <strong class="text-rdu-emerald">Spring</strong> and <strong class="text-rdu-gold">Winter</strong> (named after when they end).</p>
       </div>
 
-      <div id="history-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div class="bg-rdu-card border border-rdu-border rounded-2xl overflow-hidden shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[700px]">
+            <thead>
+              <tr class="bg-rdu-surface border-b border-rdu-border text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <th class="py-3.5 px-4">Season</th>
+                <th class="py-3.5 px-4">League Winner</th>
+                <th class="py-3.5 px-4">Cup Winner</th>
+                <th class="py-3.5 px-4">Individual Champion</th>
+                <th class="py-3.5 px-4">Top 8 Battle Winner</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body" class="divide-y divide-rdu-border/60 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
   </main>
@@ -348,25 +348,23 @@
     <div class="w-full max-w-xl bg-rdu-card border border-rdu-border rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
       <div class="p-5 bg-rdu-surface border-b border-rdu-border flex items-start justify-between gap-4">
         <div>
-          <span id="modal-team-badge" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rdu-gold/15 text-rdu-gold border border-rdu-gold/30 mb-1.5">RDU Club</span>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rdu-gold/15 text-rdu-gold border border-rdu-gold/30 mb-1.5">RDU Club</span>
           <h2 id="modal-team-name" class="text-2xl font-black text-white leading-tight">Team Name</h2>
           <p id="modal-team-venue" class="text-sm text-slate-300 font-medium mt-1"></p>
           <p id="modal-team-address" class="text-xs text-slate-400 mt-0.5"></p>
           <p id="modal-team-captain" class="text-xs font-bold text-rdu-gold mt-1.5"></p>
         </div>
-        <button type="button" id="close-modal-btn" class="p-2 rounded-xl bg-rdu-card border border-rdu-border text-slate-400 hover:text-white hover:border-slate-500 transition" aria-label="Close modal">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <button type="button" id="close-modal-btn" class="p-2 rounded-xl bg-rdu-card border border-rdu-border text-slate-400 hover:text-white hover:border-slate-500 transition" aria-label="Close team modal">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
       </div>
-
-      <div class="px-5 py-3 bg-rdu-bg/60 border-b border-rdu-border flex flex-wrap items-center justify-between gap-3">
+      <div class="px-5 py-3 bg-rdu-bg/70 border-b border-rdu-border flex flex-wrap items-center justify-between gap-3">
         <span id="modal-squad-count" class="text-xs font-bold uppercase tracking-wider text-slate-400"></span>
         <a id="modal-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rdu-emerald/15 border border-rdu-emerald/40 text-xs font-bold text-rdu-emerald hover:bg-rdu-emerald/25 transition">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
           Open in Google Maps
         </a>
       </div>
-
       <div class="p-4 sm:p-5 overflow-y-auto flex-1">
         <table class="w-full text-sm border-collapse">
           <thead>
@@ -392,7 +390,7 @@
           <p id="sc-modal-venue" class="text-xs text-slate-400 mt-1"></p>
         </div>
         <button type="button" id="close-sc-modal-btn" class="p-2 rounded-xl bg-rdu-card border border-rdu-border text-slate-400 hover:text-white hover:border-slate-500 transition" aria-label="Close scorecard modal">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
       </div>
       <div id="sc-modal-body" class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-5"></div>
@@ -403,13 +401,25 @@
   <footer class="border-t border-rdu-border bg-rdu-surface/50 py-6 mt-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <div>&copy; 2026 Reading Darts Union (RDU) &bull; Reading, Berkshire</div>
-      <div>Self-contained single-file edition &bull; Stats as of 08/12/26 &bull; Cup Final: Greyfriar 6&ndash;2 Butler</div>
+      <div>Winter 2026 Archive &bull; Cup Final: Greyfriar 6&ndash;2 Butler &bull; Stats as of 08/12/26</div>
     </div>
   </footer>
 
-  <!-- Application Data & Logic (Strict double-quoted strings throughout) -->
   <script>
     "use strict";
+
+        // =========================================================================
+    // 0. CONFIGURATION & RUNTIME ERROR HANDLER
+    // =========================================================================
+    var currentSeason = "2026";
+    var individualScoringRules = {
+      singlesWin: 10,
+      singlesLoss: 2,
+      doublesWin: 6,
+      doublesLoss: 1,
+      legWon: 2,
+      bonus180: 0
+    };
 
     function showRduError(message) {
       var banner = document.getElementById("rdu-error-banner");
@@ -420,18 +430,19 @@
       }
     }
 
-    window.addEventListener("error", function (event) {
-      showRduError("Script error: " + (event && event.message ? event.message : "Unknown error"));
-    });
+    window.onerror = function (msg, url, lineNo) {
+      showRduError("Runtime error: " + msg + (lineNo ? " (line " + lineNo + ")" : ""));
+      return false;
+    };
 
     // =========================================================================
-    // 1. TEAMS DATA (All 8 Reading Darts Union clubs, pub addresses & captains)
+    // 1. ALL 8 TEAMS (EXACT ADDRESSES & CAPTAINS)
     // =========================================================================
     var teamsData = [
       {
         name: "Greyfriar",
         venue: "The Greyfriar",
-        address: "Greyfriars Rd, Reading RG1 1PA",
+        address: "53 Greyfriars Rd, Reading RG1 1PA",
         captain: "Rob Mackie",
         accent: "from-emerald-500 to-teal-600",
         note: "Winter 2026 Cup Champions"
@@ -442,7 +453,7 @@
         address: "5 Russell St, Reading RG1 7XD",
         captain: "Josh Freeman",
         accent: "from-amber-500 to-orange-600",
-        note: "Nags Head Home Venue"
+        note: "Shares Venue with Caravan Club"
       },
       {
         name: "Nags Caravan Club",
@@ -453,33 +464,17 @@
         note: "Shares Venue with Nags Head"
       },
       {
-        name: "Castle Tap",
-        venue: "The Castle Tap",
-        address: "120 Castle St, Reading RG1 7RJ",
-        captain: "Ross Dall",
-        accent: "from-sky-500 to-blue-600",
-        note: "Castle St, Reading"
-      },
-      {
-        name: "Butler",
-        venue: "The Butler",
-        address: "85-91 Chatham St, Reading RG1 7DS",
-        captain: "Shane Lorriman",
-        accent: "from-rose-500 to-red-600",
-        note: "Winter 2026 Cup Runners-Up"
-      },
-      {
         name: "Biscuit Factory",
         venue: "Reading Biscuit Factory",
-        address: "Queen's Walk, Reading RG1 7QE",
+        address: "1 Queens Walk, Reading RG1 7QE",
         captain: "Noah Smith",
         accent: "from-purple-500 to-indigo-600",
-        note: "Queen's Walk, Reading"
+        note: "Queens Walk, Reading"
       },
       {
         name: "Fox",
         venue: "The Fox & Hounds",
-        address: "Gosbrook Rd, Caversham, Reading RG4 8EA",
+        address: "51 Gosbrook Rd, Caversham, Reading RG4 8BN",
         captain: "Steve Hall",
         accent: "from-orange-500 to-red-600",
         note: "Shares Venue with Hounds"
@@ -487,120 +482,163 @@
       {
         name: "Hounds",
         venue: "The Fox & Hounds",
-        address: "Gosbrook Rd, Caversham, Reading RG4 8EA",
+        address: "51 Gosbrook Rd, Caversham, Reading RG4 8BN",
         captain: "Tyler Robb",
         accent: "from-lime-500 to-emerald-600",
         note: "Shares Venue with Fox"
+      },
+      {
+        name: "Butler",
+        venue: "The Butler",
+        address: "91 Chatham St, Reading RG1 7DS",
+        captain: "Shane Lorriman",
+        accent: "from-rose-500 to-red-600",
+        note: "Winter 2026 Cup Runners-Up"
+      },
+      {
+        name: "Castle Tap",
+        venue: "The Castle Tap",
+        address: "120 Castle St, Reading RG1 7RJ",
+        captain: "Ross Dall",
+        accent: "from-sky-500 to-blue-600",
+        note: "Castle St, Reading"
       }
-    ];
-
+    ];// =========================================================================
+    // 2. WINTER 2026 FIXTURES & RESULTS
     // =========================================================================
-    // 2. FIXTURES & RESULTS DATA (2026 Season)
-    // League scoring: 9-0=4, 8-1/7-2=3, 6-3/5-4=2, 5-4 loss=1, other loss=0
-    // =========================================================================
-    var fixturesData = [
+    var fixtures2026 = [
       // 25-Aug (League)
       { date: "25-Aug", type: "League", label: "League Match", home: "Biscuit Factory", homeScore: 4, away: "Nags Caravan Club", awayScore: 5 },
       { date: "25-Aug", type: "League", label: "League Match", home: "Nags Head", homeScore: 4, away: "Greyfriar", awayScore: 5 },
       { date: "25-Aug", type: "League", label: "League Match", home: "Castle Tap", homeScore: 6, away: "Fox", awayScore: 3 },
       { date: "25-Aug", type: "League", label: "League Match", home: "Hounds", homeScore: 2, away: "Butler", awayScore: 7 },
-
       // 01-Sep (League)
       { date: "01-Sep", type: "League", label: "League Match", home: "Fox", homeScore: 4, away: "Nags Head", awayScore: 5 },
       { date: "01-Sep", type: "League", label: "League Match", home: "Butler", homeScore: 6, away: "Biscuit Factory", awayScore: 3 },
       { date: "01-Sep", type: "League", label: "League Match", home: "Greyfriar", homeScore: 3, away: "Castle Tap", awayScore: 6 },
       { date: "01-Sep", type: "League", label: "League Match", home: "Nags Caravan Club", homeScore: 5, away: "Hounds", awayScore: 4 },
-
       // 08-Sep (League)
       { date: "08-Sep", type: "League", label: "League Match", home: "Greyfriar", homeScore: 4, away: "Nags Caravan Club", awayScore: 5 },
       { date: "08-Sep", type: "League", label: "League Match", home: "Nags Head", homeScore: 4, away: "Biscuit Factory", awayScore: 5 },
       { date: "08-Sep", type: "League", label: "League Match", home: "Butler", homeScore: 7, away: "Fox", awayScore: 2 },
       { date: "08-Sep", type: "League", label: "League Match", home: "Hounds", homeScore: 4, away: "Castle Tap", awayScore: 5 },
-
       // 15-Sep (League)
       { date: "15-Sep", type: "League", label: "League Match", home: "Fox", homeScore: 2, away: "Greyfriar", awayScore: 7 },
       { date: "15-Sep", type: "League", label: "League Match", home: "Castle Tap", homeScore: 4, away: "Nags Head", awayScore: 5 },
       { date: "15-Sep", type: "League", label: "League Match", home: "Nags Caravan Club", homeScore: 4, away: "Butler", awayScore: 5 },
       { date: "15-Sep", type: "League", label: "League Match", home: "Biscuit Factory", homeScore: 3, away: "Hounds", awayScore: 6 },
-
       // 22-Sep (League)
       { date: "22-Sep", type: "League", label: "League Match", home: "Fox", homeScore: 4, away: "Nags Caravan Club", awayScore: 5 },
       { date: "22-Sep", type: "League", label: "League Match", home: "Castle Tap", homeScore: 4, away: "Biscuit Factory", awayScore: 5 },
       { date: "22-Sep", type: "League", label: "League Match", home: "Greyfriar", homeScore: 5, away: "Butler", awayScore: 4 },
       { date: "22-Sep", type: "League", label: "League Match", home: "Nags Head", homeScore: 3, away: "Hounds", awayScore: 6 },
-
       // 29-Sep (League)
       { date: "29-Sep", type: "League", label: "League Match", home: "Nags Caravan Club", homeScore: 4, away: "Nags Head", awayScore: 5 },
       { date: "29-Sep", type: "League", label: "League Match", home: "Greyfriar", homeScore: 4, away: "Biscuit Factory", awayScore: 5 },
       { date: "29-Sep", type: "League", label: "League Match", home: "Hounds", homeScore: 8, away: "Fox", awayScore: 1 },
       { date: "29-Sep", type: "League", label: "League Match", home: "Butler", homeScore: 4, away: "Castle Tap", awayScore: 5 },
-
       // 06-Oct (League)
       { date: "06-Oct", type: "League", label: "League Match", home: "Castle Tap", homeScore: 5, away: "Nags Caravan Club", awayScore: 4 },
       { date: "06-Oct", type: "League", label: "League Match", home: "Hounds", homeScore: 2, away: "Greyfriar", awayScore: 7 },
       { date: "06-Oct", type: "League", label: "League Match", home: "Nags Head", homeScore: 4, away: "Butler", awayScore: 5 },
       { date: "06-Oct", type: "League", label: "League Match", home: "Biscuit Factory", homeScore: 3, away: "Fox", awayScore: 6 },
-
       // 13-Oct (Cup Round 1)
       { date: "13-Oct", type: "Cup", label: "Cup Round 1", home: "Greyfriar", homeScore: 5, away: "Fox", awayScore: 4 },
       { date: "13-Oct", type: "Cup", label: "Cup Round 1", home: "Nags Head", homeScore: 5, away: "Biscuit Factory", awayScore: 4 },
       { date: "13-Oct", type: "Cup", label: "Cup Round 1", home: "Nags Caravan Club", homeScore: 4, away: "Hounds", awayScore: 5 },
       { date: "13-Oct", type: "Cup", label: "Cup Round 1", home: "Castle Tap", homeScore: 4, away: "Butler", awayScore: 5 },
-
       // 20-Oct (League)
       { date: "20-Oct", type: "League", label: "League Match", home: "Nags Caravan Club", homeScore: 4, away: "Biscuit Factory", awayScore: 5 },
       { date: "20-Oct", type: "League", label: "League Match", home: "Greyfriar", homeScore: 8, away: "Nags Head", awayScore: 1 },
       { date: "20-Oct", type: "League", label: "League Match", home: "Fox", homeScore: 3, away: "Castle Tap", awayScore: 6 },
       { date: "20-Oct", type: "League", label: "League Match", home: "Butler", homeScore: 5, away: "Hounds", awayScore: 4 },
-
       // 27-Oct (League)
       { date: "27-Oct", type: "League", label: "League Match", home: "Nags Head", homeScore: 4, away: "Fox", awayScore: 5 },
       { date: "27-Oct", type: "League", label: "League Match", home: "Biscuit Factory", homeScore: 4, away: "Butler", awayScore: 5 },
       { date: "27-Oct", type: "League", label: "League Match", home: "Castle Tap", homeScore: 4, away: "Greyfriar", awayScore: 5 },
       { date: "27-Oct", type: "League", label: "League Match", home: "Hounds", homeScore: 3, away: "Nags Caravan Club", awayScore: 6 },
-
       // 03-Nov (League)
       { date: "03-Nov", type: "League", label: "League Match", home: "Nags Caravan Club", homeScore: 3, away: "Greyfriar", awayScore: 6 },
       { date: "03-Nov", type: "League", label: "League Match", home: "Biscuit Factory", homeScore: 2, away: "Nags Head", awayScore: 7 },
       { date: "03-Nov", type: "League", label: "League Match", home: "Fox", homeScore: 2, away: "Butler", awayScore: 7 },
       { date: "03-Nov", type: "League", label: "League Match", home: "Castle Tap", homeScore: 3, away: "Hounds", awayScore: 6 },
-
       // 10-Nov (League)
       { date: "10-Nov", type: "League", label: "League Match", home: "Greyfriar", homeScore: 7, away: "Fox", awayScore: 2 },
       { date: "10-Nov", type: "League", label: "League Match", home: "Nags Head", homeScore: 7, away: "Castle Tap", awayScore: 2 },
       { date: "10-Nov", type: "League", label: "League Match", home: "Butler", homeScore: 4, away: "Nags Caravan Club", awayScore: 5 },
       { date: "10-Nov", type: "League", label: "League Match", home: "Hounds", homeScore: 6, away: "Biscuit Factory", awayScore: 3 },
-
       // 17-Nov (League)
       { date: "17-Nov", type: "League", label: "League Match", home: "Nags Caravan Club", homeScore: 5, away: "Fox", awayScore: 4 },
       { date: "17-Nov", type: "League", label: "League Match", home: "Biscuit Factory", homeScore: 4, away: "Castle Tap", awayScore: 5 },
       { date: "17-Nov", type: "League", label: "League Match", home: "Butler", homeScore: 4, away: "Greyfriar", awayScore: 5 },
       { date: "17-Nov", type: "League", label: "League Match", home: "Hounds", homeScore: 5, away: "Nags Head", awayScore: 4 },
-
-      // 24-Nov (Cup Semi Finals)
-      { date: "24-Nov", type: "Cup", label: "Cup Semi Finals", home: "Greyfriar", homeScore: 8, away: "Nags Head", awayScore: 1 },
-      { date: "24-Nov", type: "Cup", label: "Cup Semi Finals", home: "Hounds", homeScore: 3, away: "Butler", awayScore: 6 },
-
+      // 24-Nov (Cup Semi-Finals)
+      { date: "24-Nov", type: "Cup", label: "Cup Semi-Finals", home: "Greyfriar", homeScore: 8, away: "Nags Head", awayScore: 1 },
+      { date: "24-Nov", type: "Cup", label: "Cup Semi-Finals", home: "Hounds", homeScore: 3, away: "Butler", awayScore: 6 },
       // 01-Dec (League)
       { date: "01-Dec", type: "League", label: "League Match", home: "Nags Head", homeScore: 4, away: "Nags Caravan Club", awayScore: 5 },
       { date: "01-Dec", type: "League", label: "League Match", home: "Biscuit Factory", homeScore: 3, away: "Greyfriar", awayScore: 6 },
       { date: "01-Dec", type: "League", label: "League Match", home: "Fox", homeScore: 3, away: "Hounds", awayScore: 6 },
       { date: "01-Dec", type: "League", label: "League Match", home: "Castle Tap", homeScore: 5, away: "Butler", awayScore: 4 },
-
       // 08-Dec (League)
-      { date: "08-Dec", type: "League", label: "League Match", home: "Nags Caravan Club", homeScore: 4, away: "Castle Tap", awayScore: 5 },
+      { date: "08-Dec", type: "League", label: "League Match", home: "Nags Head", homeScore: 4, away: "Castle Tap", awayScore: 5 },
       { date: "08-Dec", type: "League", label: "League Match", home: "Greyfriar", homeScore: 5, away: "Hounds", awayScore: 4 },
       { date: "08-Dec", type: "League", label: "League Match", home: "Butler", homeScore: 5, away: "Nags Head", awayScore: 4 },
       { date: "08-Dec", type: "League", label: "League Match", home: "Fox", homeScore: 2, away: "Biscuit Factory", awayScore: 7 },
-
-      // 15-Dec (Cup Match - Finals: Completed, Greyfriar 6-2 Butler)
-      { date: "15-Dec", type: "Cup", label: "Cup Match - Finals", home: "Greyfriar", homeScore: 6, away: "Butler", awayScore: 2 }
+      // 15-Dec (Cup Final)
+      { date: "15-Dec", type: "Cup", label: "Cup Final", home: "Greyfriar", homeScore: 6, away: "Butler", awayScore: 2 }
     ];
 
     // =========================================================================
-    // 3. INDIVIDUAL LEADERBOARD DATA (All 87 players as of 08/12/26)
+    // 3. SPRING 2027 DEMO FIXTURES (2 MATCHES WITH FULL 6 SINGLES + 3 DOUBLES)
     // =========================================================================
-    var playersData = [
+    var fixtures2027Demo = [
+      {
+        date: "12-Jan",
+        type: "League",
+        label: "League Match - Week 1 (Demo)",
+        home: "Greyfriar",
+        away: "Butler",
+        homeScore: 5,
+        awayScore: 4,
+        scorecard: {
+          singles: [
+            { home: "Will Gilbert", away: "Simon Goswell", homeLegs: 2, awayLegs: 1 },
+            { home: "Ryan Davis", away: "Shane Lorriman", homeLegs: 2, awayLegs: 0 },
+            { home: "Toby 'Baby' Driver", away: "Ian Herbert", homeLegs: 1, awayLegs: 2 },
+            { home: "Oli Major", away: "Wayne Grantham", homeLegs: 2, awayLegs: 1 },
+            { home: "Rob Mackie", away: "Matthew Williams", homeLegs: 0, awayLegs: 2 },
+            { home: "Darren Coiley", away: "Danny Cook", homeLegs: 2, awayLegs: 1 }
+          ],
+          doubles: [
+            { home: ["Will Gilbert", "Ryan Davis"], away: ["Simon Goswell", "Ian Herbert"], homeLegs: 2, awayLegs: 0 },
+            { home: ["Toby 'Baby' Driver", "Oli Major"], away: ["Shane Lorriman", "Wayne Grantham"], homeLegs: 1, awayLegs: 2 },
+            { home: ["Rob Mackie", "Darren Coiley"], away: ["Matthew Williams", "Danny Cook"], homeLegs: 1, awayLegs: 2 }
+          ]
+        }
+      },
+      {
+        date: "12-Jan",
+        type: "League",
+        label: "League Match - Week 1 (Demo)",
+        home: "Nags Caravan Club",
+        away: "Castle Tap",
+        homeScore: 6,
+        awayScore: 3,
+        scorecard: {
+          singles: [
+            { home: "Josh Lacunes", away: "Ross Dall", homeLegs: 2, awayLegs: 1 },
+            { home: "Kieron 'Kizza' Townsend", away: "Jack Johnson", homeLegs: 1, awayLegs: 2 },
+            { home: "'Captain' Kevin Booker", away: "Ben Gingell", homeLegs: 2, awayLegs: 1 },
+            { home: "Jack 'Jaqueline' Koslicky", away: "Chris Elliott", homeLegs: 2, awayLegs: 0 },
+            { home: "Rich 'Freebie' Somerville", away: "Jack Gingell", homeLegs: 2, awayLegs: 1 },
+            { home: "Rob 'The Ego' Gibbins", away: "John Hooper", homeLegs: 0, awayLegs: 2 }
+          ],
+
+          // =========================================================================
+    // 4. WINTER 2026 INDIVIDUAL LEADERBOARD (ALL 87 PLAYERS AS OF 08/12/26)
+    // =========================================================================
+    var players2026 = [
       { rank: 1, name: "Josh Lacunes", team: "Nags Caravan Club", points: 535 },
       { rank: 2, name: "Jonno Smith", team: "Hounds", points: 484 },
       { rank: 3, name: "Ross Dall", team: "Castle Tap", points: 462 },
@@ -691,162 +729,152 @@
     ];
 
     // =========================================================================
-    // 4. HISTORY / ROLL OF HONOUR DATA
-    // =========================================================================
-    var historyData = [
-      {
-        season: "Winter 2026",
-        leagueChampion: "Greyfriar (Leaders as of 08/12)",
-        cupWinner: "Greyfriar — beat Butler 6–2 (15-Dec Final)",
-        top8Winner: "Josh Lacunes & Top 8 Qualifiers",
-        topScorer: "Josh Lacunes — 535 pts",
-        status: "Champions Crowned"
-      },
-      {
-        season: "Spring 2026",
-        leagueChampion: "Add Spring 2026 League Champion",
-        cupWinner: "Add Spring 2026 Cup Winner",
-        top8Winner: "Add Spring 2026 Top 8 Battle Winner",
-        topScorer: "Add Spring 2026 Top Individual",
-        status: "Archive"
-      },
-      {
-        season: "Winter 2025",
-        leagueChampion: "Add Winter 2025 League Champion",
-        cupWinner: "Add Winter 2025 Cup Winner",
-        top8Winner: "Add Winter 2025 Top 8 Battle Winner",
-        topScorer: "Add Winter 2025 Top Individual",
-        status: "Archive"
-      }
-    ];
-
-    // =========================================================================
-    // 4B. 2027 DEMO SEASON FIXTURES (WITH FULL 6 SINGLES + 3 DOUBLES SCORECARDS)
-    // =========================================================================
-    var fixtures2027Demo = [
-      {
-        date: "12-Jan",
-        type: "League",
-        label: "League Match - Week 1 (Demo)",
-        home: "Greyfriar",
-        away: "Butler",
-        homeScore: 5,
-        awayScore: 4,
-        scorecard: {
-          singles: [
-            { home: "Will Gilbert", away: "Simon Goswell", homeLegs: 2, awayLegs: 1 },
-            { home: "Ryan Davis", away: "Shane Lorriman", homeLegs: 2, awayLegs: 0 },
-            { home: "Toby 'Baby' Driver", away: "Ian Herbert", homeLegs: 1, awayLegs: 2 },
-            { home: "Oli Major", away: "Wayne Grantham", homeLegs: 2, awayLegs: 1 },
-            { home: "Rob Mackie", away: "Matthew Williams", homeLegs: 0, awayLegs: 2 },
-            { home: "Darren Coiley", away: "Danny Cook", homeLegs: 2, awayLegs: 1 }
-          ],
-          doubles: [
-            { home: ["Will Gilbert", "Ryan Davis"], away: ["Simon Goswell", "Ian Herbert"], homeLegs: 2, awayLegs: 0 },
-            { home: ["Toby 'Baby' Driver", "Oli Major"], away: ["Shane Lorriman", "Wayne Grantham"], homeLegs: 1, awayLegs: 2 },
-            { home: ["Rob Mackie", "Darren Coiley"], away: ["Matthew Williams", "Danny Cook"], homeLegs: 1, awayLegs: 2 }
-          ]
-        }
-      },
-      {
-        date: "12-Jan",
-        type: "League",
-        label: "League Match - Week 1 (Demo)",
-        home: "Nags Caravan Club",
-        away: "Castle Tap",
-        homeScore: 6,
-        awayScore: 3,
-        scorecard: {
-          singles: [
-            { home: "Josh Lacunes", away: "Ross Dall", homeLegs: 2, awayLegs: 1 },
-            { home: "Kieron 'Kizza' Townsend", away: "Jack Johnson", homeLegs: 1, awayLegs: 2 },
-            { home: "'Captain' Kevin Booker", away: "Ben Gingell", homeLegs: 2, awayLegs: 1 },
-            { home: "Jack 'Jaqueline' Koslicky", away: "Chris Elliott", homeLegs: 2, awayLegs: 0 },
-            { home: "Rich 'Freebie' Somerville", away: "Jack Gingell", homeLegs: 2, awayLegs: 1 },
-            { home: "Rob 'The Ego' Gibbins", away: "John Hooper", homeLegs: 0, awayLegs: 2 }
-          ],
           doubles: [
             { home: ["Josh Lacunes", "Kieron 'Kizza' Townsend"], away: ["Ross Dall", "Jack Johnson"], homeLegs: 2, awayLegs: 1 },
             { home: ["'Captain' Kevin Booker", "Jack 'Jaqueline' Koslicky"], away: ["Ben Gingell", "Chris Elliott"], homeLegs: 2, awayLegs: 0 },
             { home: ["Rich 'Freebie' Somerville", "Rob 'The Ego' Gibbins"], away: ["Jack Gingell", "John Hooper"], homeLegs: 1, awayLegs: 2 }
           ]
         }
-      },
-      {
-        date: "12-Jan",
-        type: "League",
-        label: "League Match - Week 1 (Demo)",
-        home: "Hounds",
-        away: "Biscuit Factory",
-        homeScore: 7,
-        awayScore: 2,
-        scorecard: {
-          singles: [
-            { home: "Jonno Smith", away: "Marco", homeLegs: 2, awayLegs: 1 },
-            { home: "Harry Paxford", away: "Noah Smith", homeLegs: 2, awayLegs: 0 },
-            { home: "Simon Stig", away: "Kris Whiteley", homeLegs: 2, awayLegs: 1 },
-            { home: "Tyler Robb", away: "Tara Robb", homeLegs: 1, awayLegs: 2 },
-            { home: "Gary 'Pops' Barnett", away: "Connor Harris", homeLegs: 2, awayLegs: 0 },
-            { home: "Stuart Barnett", away: "Hannah Stone", homeLegs: 2, awayLegs: 0 }
-          ],
-          doubles: [
-            { home: ["Jonno Smith", "Harry Paxford"], away: ["Marco", "Noah Smith"], homeLegs: 2, awayLegs: 1 },
-            { home: ["Simon Stig", "Tyler Robb"], away: ["Kris Whiteley", "Tara Robb"], homeLegs: 2, awayLegs: 1 },
-            { home: ["Gary 'Pops' Barnett", "Stuart Barnett"], away: ["Connor Harris", "Hannah Stone"], homeLegs: 1, awayLegs: 2 }
-          ]
-        }
-      },
-      {
-        date: "12-Jan",
-        type: "League",
-        label: "League Match - Week 1 (Demo)",
-        home: "Nags Head",
-        away: "Fox",
-        homeScore: 5,
-        awayScore: 4,
-        scorecard: {
-          singles: [
-            { home: "Josh Freeman", away: "Sean Burgess", homeLegs: 2, awayLegs: 1 },
-            { home: "Dan Brown", away: "John Thraves", homeLegs: 1, awayLegs: 2 },
-            { home: "Steve 'Moose' Webb", away: "Si Hutchins", homeLegs: 2, awayLegs: 0 },
-            { home: "George Hill", away: "Steve Hall", homeLegs: 2, awayLegs: 1 },
-            { home: "Rich Burgess", away: "Heather Langdale", homeLegs: 0, awayLegs: 2 },
-            { home: "Bart", away: "Alastair Cawdron", homeLegs: 2, awayLegs: 1 }
-          ],
-          doubles: [
-            { home: ["Josh Freeman", "Dan Brown"], away: ["Sean Burgess", "John Thraves"], homeLegs: 1, awayLegs: 2 },
-            { home: ["Steve 'Moose' Webb", "George Hill"], away: ["Si Hutchins", "Steve Hall"], homeLegs: 2, awayLegs: 0 },
-            { home: ["Rich Burgess", "Bart"], away: ["Heather Langdale", "Alastair Cawdron"], homeLegs: 1, awayLegs: 2 }
-          ]
-        }
       }
     ];
 
-    function getActiveFixtures() {
-      return currentSeason === "2027" ? fixtures2027Demo : fixturesData;
+      // =========================================================================
+    // 5. HISTORY / ROLL OF HONOUR DATA
+    // =========================================================================
+    var historyData = [
+      {
+        season: "Winter 2026",
+        leagueWinner: "Auto-calculated from League Table",
+        cupWinner: "Greyfriar (6-2 vs Butler)",
+        individualChampion: "Josh Lacunes (535 pts)",
+        top8Winner: "TBC"
+      },
+      {
+        season: "Spring 2026",
+        leagueWinner: "Add Spring 2026 League Winner",
+        cupWinner: "Add Spring 2026 Cup Winner",
+        individualChampion: "Add Spring 2026 Individual Champion",
+        top8Winner: "Add Spring 2026 Top 8 Winner"
+      },
+      {
+        season: "Winter 2025",
+        leagueWinner: "Add Winter 2025 League Winner",
+        cupWinner: "Add Winter 2025 Cup Winner",
+        individualChampion: "Add Winter 2025 Individual Champion",
+        top8Winner: "Add Winter 2025 Top 8 Winner"
+      }
+    ];
+
+    // =========================================================================
+    // 6. HELPERS & SCORING ENGINES
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    // Calculate individual stats & points from a season's scorecards
+    function getActiveFixtures() {
+      return currentSeason === "2027" ? fixtures2027Demo : fixtures2026;
+    }
+
+    function getMapsUrl(team) {
+      return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(team.venue + ", " + team.address);
+    }
+
+    // 4 pts: 9-0 win | 3 pts: 8-1 or 7-2 win | 2 pts: 6-3 or 5-4 win | 1 pt: 5-4 loss | 0 pts otherwise
+    function getLeaguePoints(homeScore, awayScore) {
+      if (homeScore === null || awayScore === null) {
+        return { homePts: 0, awayPts: 0 };
+      }
+      if (homeScore > awayScore) {
+        if (homeScore === 9 && awayScore === 0) return { homePts: 4, awayPts: 0 };
+        if (homeScore >= 7) return { homePts: 3, awayPts: 0 };
+        if (homeScore === 5 && awayScore === 4) return { homePts: 2, awayPts: 1 };
+        return { homePts: 2, awayPts: 0 };
+      }
+      if (awayScore > homeScore) {
+        if (awayScore === 9 && homeScore === 0) return { homePts: 0, awayPts: 4 };
+        if (awayScore >= 7) return { homePts: 0, awayPts: 3 };
+        if (awayScore === 5 && homeScore === 4) return { homePts: 1, awayPts: 2 };
+        return { homePts: 0, awayPts: 2 };
+      }
+      return { homePts: 0, awayPts: 0 };
+    }
+
+    function computeStandings() {
+      var map = {};
+      teamsData.forEach(function (t) {
+        map[t.name] = { team: t.name, p: 0, w: 0, l: 0, lf: 0, la: 0, ld: 0, pts: 0, form: [] };
+      });
+
+      var leagueMatchesPlayed = 0;
+
+      getActiveFixtures().forEach(function (m) {
+        if (m.type !== "League" || m.homeScore === null || m.awayScore === null) return;
+        var h = map[m.home];
+        var a = map[m.away];
+        if (!h || !a) return;
+
+        leagueMatchesPlayed += 1;
+        var ptsObj = getLeaguePoints(m.homeScore, m.awayScore);
+
+        h.p += 1;
+        a.p += 1;
+        h.lf += m.homeScore;
+        h.la += m.awayScore;
+        a.lf += m.awayScore;
+        a.la += m.homeScore;
+        h.pts += ptsObj.homePts;
+        a.pts += ptsObj.awayPts;
+
+        if (m.homeScore > m.awayScore) {
+          h.w += 1;
+          h.form.push("W");
+          a.l += 1;
+          a.form.push("L");
+        } else {
+          a.w += 1;
+          a.form.push("W");
+          h.l += 1;
+          h.form.push("L");
+        }
+      });
+
+      var standings = Object.keys(map).map(function (k) {
+        var row = map[k];
+        row.ld = row.lf - row.la;
+        row.form = row.form.slice(-5);
+        return row;
+      });
+
+      standings.sort(function (a, b) {
+        if (b.pts !== a.pts) return b.pts - a.pts;
+        if (b.ld !== a.ld) return b.ld - a.ld;
+        if (b.lf !== a.lf) return b.lf - a.lf;
+        return a.team.localeCompare(b.team);
+      });
+
+      standings.forEach(function (row, idx) {
+        row.pos = idx + 1;
+      });
+
+      return { standings: standings, leagueMatchesPlayed: leagueMatchesPlayed };
+    }
+
     function computeIndividualStatsFromFixtures(fixtures) {
       var stats = {};
       function ensure(name, team) {
         if (!stats[name]) {
-          stats[name] = {
-            name: name,
-            team: team,
-            p: 0, w: 0, l: 0,
-            sW: 0, sL: 0,
-            dW: 0, dL: 0,
-            lf: 0, la: 0,
-            points: 0
-          };
+          stats[name] = { name: name, team: team, p: 0, w: 0, l: 0, sW: 0, sL: 0, dW: 0, dL: 0, lf: 0, la: 0, points: 0 };
         }
         return stats[name];
       }
 
       fixtures.forEach(function (m) {
         if (!m.scorecard) return;
-        // 6 Singles
         (m.scorecard.singles || []).forEach(function (s) {
           var hp = ensure(s.home, m.home);
           var ap = ensure(s.away, m.away);
@@ -861,7 +889,6 @@
             hp.l += 1; hp.sL += 1; hp.points += individualScoringRules.singlesLoss + (s.homeLegs * individualScoringRules.legWon);
           }
         });
-        // 3 Doubles
         (m.scorecard.doubles || []).forEach(function (d) {
           var homeWon = d.homeLegs > d.awayLegs;
           d.home.forEach(function (playerName) {
@@ -898,103 +925,8 @@
       return list;
     }
 
-    // =========================================================================
-    // 5. HELPER FUNCTIONS
-    // =========================================================================
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function getMapsUrl(team) {
-      var q = encodeURIComponent(team.venue + ", " + team.address);
-      return "https://www.google.com/maps/search/?api=1&query=" + q;
-    }
-
-    // EXACT RDU LEAGUE SCORING (League Match only):
-    // 9-0 win: 4 pts | 8-1 or 7-2 win: 3 pts | 6-3 or 5-4 win: 2 pts | 5-4 loss: 1 pt | other loss: 0
-    function getLeaguePoints(homeScore, awayScore) {
-      if (homeScore === null || awayScore === null) {
-        return { homePts: 0, awayPts: 0 };
-      }
-      if (homeScore > awayScore) {
-        if (homeScore === 9 && awayScore === 0) return { homePts: 4, awayPts: 0 };
-        if (homeScore >= 7) return { homePts: 3, awayPts: 0 };
-        if (homeScore === 5 && awayScore === 4) return { homePts: 2, awayPts: 1 };
-        return { homePts: 2, awayPts: 0 };
-      }
-      if (awayScore > homeScore) {
-        if (awayScore === 9 && homeScore === 0) return { homePts: 0, awayPts: 4 };
-        if (awayScore >= 7) return { homePts: 0, awayPts: 3 };
-        if (awayScore === 5 && homeScore === 4) return { homePts: 1, awayPts: 2 };
-        return { homePts: 0, awayPts: 2 };
-      }
-      return { homePts: 0, awayPts: 0 };
-    }
-
-    function computeStandings() {
-      var table = {};
-      teamsData.forEach(function (t) {
-        table[t.name] = {
-          team: t.name,
-          p: 0, w: 0, l: 0,
-          lf: 0, la: 0, ld: 0,
-          pts: 0, form: []
-        };
-      });
-
-      var leagueMatchesPlayed = 0;
-
-      getActiveFixtures().forEach(function (m) {
-        if (m.type !== "League" || m.homeScore === null || m.awayScore === null) return;
-        var h = table[m.home];
-        var a = table[m.away];
-        if (!h || !a) return;
-
-        leagueMatchesPlayed += 1;
-        var ptsObj = getLeaguePoints(m.homeScore, m.awayScore);
-
-        h.p += 1; a.p += 1;
-        h.lf += m.homeScore; h.la += m.awayScore;
-        a.lf += m.awayScore; a.la += m.homeScore;
-        h.pts += ptsObj.homePts;
-        a.pts += ptsObj.awayPts;
-
-        if (m.homeScore > m.awayScore) {
-          h.w += 1; h.form.push("W");
-          a.l += 1; a.form.push("L");
-        } else {
-          a.w += 1; a.form.push("W");
-          h.l += 1; h.form.push("L");
-        }
-      });
-
-      var standings = Object.keys(table).map(function (k) {
-        var r = table[k];
-        r.ld = r.lf - r.la;
-        r.form = r.form.slice(-5);
-        return r;
-      });
-
-      standings.sort(function (a, b) {
-        if (b.pts !== a.pts) return b.pts - a.pts;
-        if (b.ld !== a.ld) return b.ld - a.ld;
-        if (b.lf !== a.lf) return b.lf - a.lf;
-        return a.team.localeCompare(b.team);
-      });
-
-      standings.forEach(function (r, idx) {
-        r.pos = idx + 1;
-      });
-
-      return { standings: standings, leagueMatchesPlayed: leagueMatchesPlayed };
-    }
-
-    // =========================================================================
-    // 6. RENDER FUNCTIONS
+      // =========================================================================
+    // 7. RENDER FUNCTIONS
     // =========================================================================
     function renderLeagueTable() {
       var result = computeStandings();
@@ -1009,7 +941,7 @@
       statMatches.textContent = String(result.leagueMatchesPlayed);
       statPlayers.textContent = currentSeason === "2027"
         ? String(computeIndividualStatsFromFixtures(fixtures2027Demo).length)
-        : String(playersData.length);
+        : String(players2026.length);
 
       tbody.innerHTML = result.standings.map(function (r) {
         var posClass = "text-slate-300";
@@ -1025,12 +957,14 @@
         var ldText = (r.ld > 0 ? "+" : "") + r.ld;
         var ldClass = r.ld > 0 ? "text-rdu-emerald" : (r.ld < 0 ? "text-rdu-crimson" : "text-slate-400");
 
-        var formBadges = r.form.map(function (f) {
-          var cls = f === "W"
-            ? "bg-rdu-emerald/20 text-rdu-emerald border-rdu-emerald/40"
-            : "bg-rdu-crimson/20 text-rdu-crimson border-rdu-crimson/40";
-          return "<span class=\"inline-flex items-center justify-center w-6 h-6 rounded-md border text-[11px] font-black " + cls + "\">" + f + "</span>";
-        }).join(" ");
+        var formBadges = r.form.length > 0
+          ? r.form.map(function (f) {
+              var cls = f === "W"
+                ? "bg-rdu-emerald/20 text-rdu-emerald border-rdu-emerald/40"
+                : "bg-rdu-crimson/20 text-rdu-crimson border-rdu-crimson/40";
+              return "<span class=\"inline-flex items-center justify-center w-6 h-6 rounded-md border text-[11px] font-black " + cls + "\">" + f + "</span>";
+            }).join(" ")
+          : "<span class=\"text-xs text-slate-500\">-</span>";
 
         return (
           "<tr class=\"hover:bg-rdu-surface/60 transition " + rowAccent + "\">" +
@@ -1049,7 +983,7 @@
       }).join("");
     }
 
-    function populateFixtureFilters() {
+    function populateFilters() {
       var teamSelect = document.getElementById("filter-team");
       var weekSelect = document.getElementById("filter-week");
       var playerTeamSelect = document.getElementById("player-team-filter");
@@ -1117,31 +1051,25 @@
           : (g.type === "Top8"
             ? "bg-rdu-crimson/15 text-rdu-crimson border-rdu-crimson/40"
             : "bg-rdu-emerald/15 text-rdu-emerald border-rdu-emerald/40");
-          var isUpcoming = m.homeScore === null || m.awayScore === null;
+
+        var cardsHtml = g.matches.map(function (m) {
           var isLeague = m.type === "League";
-          var isFinal = m.label === "Cup Match - Finals";
+          var isFinal = m.label === "Cup Final";
           var ptsObj = isLeague ? getLeaguePoints(m.homeScore, m.awayScore) : { homePts: 0, awayPts: 0 };
           var homeTeam = teamsData.find(function (t) { return t.name === m.home; });
           var venue = homeTeam ? homeTeam.venue : "Reading";
+          var fixtureIdx = activeFixtures.indexOf(m);
 
-          var homeBadge = (!isUpcoming && isLeague)
+          var homeBadge = isLeague
             ? "<div class=\"mt-1\"><span class=\"inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold " + (ptsObj.homePts > 0 ? "bg-rdu-gold/15 text-rdu-gold border border-rdu-gold/30" : "bg-rdu-surface text-slate-500 border border-rdu-border") + "\">+" + ptsObj.homePts + " pt" + (ptsObj.homePts === 1 ? "" : "s") + "</span></div>"
             : "";
 
-          var awayBadge = (!isUpcoming && isLeague)
+          var awayBadge = isLeague
             ? "<div class=\"mt-1\"><span class=\"inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold " + (ptsObj.awayPts > 0 ? "bg-rdu-gold/15 text-rdu-gold border border-rdu-gold/30" : "bg-rdu-surface text-slate-500 border border-rdu-border") + "\">+" + ptsObj.awayPts + " pt" + (ptsObj.awayPts === 1 ? "" : "s") + "</span></div>"
             : "";
 
-          var centerHtml = isUpcoming
-            ? "<div class=\"px-3.5 py-1.5 rounded-xl bg-rdu-gold/15 border border-rdu-gold/40 text-xs font-black tracking-widest text-rdu-gold uppercase shrink-0\">VS</div>"
-            : "<div class=\"px-3.5 py-1.5 rounded-xl bg-rdu-surface border border-rdu-border font-black text-base sm:text-lg tracking-wider shrink-0\">" +
-                "<span class=\"" + (m.homeScore > m.awayScore ? "text-rdu-emerald" : "text-slate-300") + "\">" + m.homeScore + "</span>" +
-                "<span class=\"text-slate-500 mx-1\">-</span>" +
-                "<span class=\"" + (m.awayScore > m.homeScore ? "text-rdu-emerald" : "text-slate-300") + "\">" + m.awayScore + "</span>" +
-              "</div>";
-          var statusText = isUpcoming ? "Upcoming" : (isFinal ? "Champions: Greyfriar" : (m.scorecard ? "View Scorecard &rarr;" : "Full Time"));
-          var statusCls = isFinal ? "text-rdu-gold font-bold" : (m.scorecard ? "text-rdu-emerald font-bold" : (isUpcoming ? "text-rdu-gold font-semibold" : "text-slate-500 font-semibold"));
-          var fixtureIdx = activeFixtures.indexOf(m);
+          var statusText = isFinal ? "Champions: Greyfriar" : (m.scorecard ? "View Scorecard &rarr;" : "Full Time");
+          var statusCls = isFinal ? "text-rdu-gold font-bold" : (m.scorecard ? "text-rdu-emerald font-bold" : "text-slate-500 font-semibold");
 
           return (
             "<button type=\"button\" data-fixture-idx=\"" + fixtureIdx + "\" class=\"fixture-card w-full text-left bg-rdu-card border " + (isFinal ? "border-rdu-gold/50" : "border-rdu-border") + " rounded-2xl p-4 hover:border-rdu-gold/60 transition\">" +
@@ -1150,7 +1078,11 @@
                   "<div class=\"text-sm sm:text-base font-extrabold text-white leading-tight\">" + escapeHtml(m.home) + "</div>" +
                   homeBadge +
                 "</div>" +
-                centerHtml +
+                "<div class=\"px-3.5 py-1.5 rounded-xl bg-rdu-surface border border-rdu-border font-black text-base sm:text-lg tracking-wider shrink-0\">" +
+                  "<span class=\"" + (m.homeScore > m.awayScore ? "text-rdu-emerald" : "text-slate-300") + "\">" + m.homeScore + "</span>" +
+                  "<span class=\"text-slate-500 mx-1\">-</span>" +
+                  "<span class=\"" + (m.awayScore > m.homeScore ? "text-rdu-emerald" : "text-slate-300") + "\">" + m.awayScore + "</span>" +
+                "</div>" +
                 "<div class=\"flex-1 text-left\">" +
                   "<div class=\"text-sm sm:text-base font-extrabold text-white leading-tight\">" + escapeHtml(m.away) + "</div>" +
                   awayBadge +
@@ -1184,176 +1116,34 @@
       });
     }
 
-    function openScorecardModal(match) {
-      var homeTeam = teamsData.find(function (t) { return t.name === match.home; });
-      var venue = homeTeam ? homeTeam.venue + " (" + homeTeam.address + ")" : "Reading";
-      document.getElementById("sc-modal-meta").textContent = match.date + " • " + match.label;
-      document.getElementById("sc-modal-title").textContent = match.home + " " + match.homeScore + "–" + match.awayScore + " " + match.away;
-      document.getElementById("sc-modal-venue").textContent = venue;
-
-      var body = document.getElementById("sc-modal-body");
-
-      if (!match.scorecard) {
-        body.innerHTML =
-          "<div class=\"bg-rdu-surface border border-rdu-border rounded-2xl p-6 text-center space-y-2\">" +
-            "<div class=\"text-sm font-bold text-rdu-gold\">Archive Match</div>" +
-            "<p class=\"text-sm text-slate-300\">Individual scorecard not recorded for this archive match.</p>" +
-            "<p class=\"text-xs text-slate-500\">Final team result: " + escapeHtml(match.home) + " " + match.homeScore + "&ndash;" + match.awayScore + " " + escapeHtml(match.away) + "</p>" +
-          "</div>";
-      } else {
-        var r = individualScoringRules;
-        var singlesRows = (match.scorecard.singles || []).map(function (s, idx) {
-          var hw = s.homeLegs > s.awayLegs;
-          var hPts = (hw ? r.singlesWin : r.singlesLoss) + (s.homeLegs * r.legWon);
-          var aPts = (!hw ? r.singlesWin : r.singlesLoss) + (s.awayLegs * r.legWon);
-          return (
-            "<tr class=\"hover:bg-rdu-surface/50\">" +
-              "<td class=\"py-2.5 px-2 text-center text-slate-500 text-xs font-bold\">S" + (idx + 1) + "</td>" +
-              "<td class=\"py-2.5 px-2 text-right " + (hw ? "text-rdu-emerald font-bold" : "text-slate-300") + "\">" + escapeHtml(s.home) + " <span class=\"text-[10px] text-rdu-gold font-bold\">(+" + hPts + ")</span></td>" +
-              "<td class=\"py-2.5 px-3 text-center font-black text-white whitespace-nowrap\">" + s.homeLegs + "&ndash;" + s.awayLegs + "</td>" +
-              "<td class=\"py-2.5 px-2 text-left " + (!hw ? "text-rdu-emerald font-bold" : "text-slate-300") + "\">" + escapeHtml(s.away) + " <span class=\"text-[10px] text-rdu-gold font-bold\">(+" + aPts + ")</span></td>" +
-            "</tr>"
-          );
-        }).join("");
-
-        var doublesRows = (match.scorecard.doubles || []).map(function (d, idx) {
-          var hw = d.homeLegs > d.awayLegs;
-          var hPts = (hw ? r.doublesWin : r.doublesLoss) + (d.homeLegs * r.legWon);
-          var aPts = (!hw ? r.doublesWin : r.doublesLoss) + (d.awayLegs * r.legWon);
-          return (
-            "<tr class=\"hover:bg-rdu-surface/50\">" +
-              "<td class=\"py-2.5 px-2 text-center text-slate-500 text-xs font-bold\">D" + (idx + 1) + "</td>" +
-              "<td class=\"py-2.5 px-2 text-right " + (hw ? "text-rdu-emerald font-bold" : "text-slate-300") + "\">" + escapeHtml(d.home.join(" & ")) + " <span class=\"text-[10px] text-rdu-gold font-bold\">(+" + hPts + " ea)</span></td>" +
-              "<td class=\"py-2.5 px-3 text-center font-black text-white whitespace-nowrap\">" + d.homeLegs + "&ndash;" + d.awayLegs + "</td>" +
-              "<td class=\"py-2.5 px-2 text-left " + (!hw ? "text-rdu-emerald font-bold" : "text-slate-300") + "\">" + escapeHtml(d.away.join(" & ")) + " <span class=\"text-[10px] text-rdu-gold font-bold\">(+" + aPts + " ea)</span></td>" +
-            "</tr>"
-          );
-        }).join("");
-
-        body.innerHTML =
-          "<div class=\"bg-rdu-surface/70 border border-rdu-border rounded-xl px-3.5 py-2.5 text-[11px] text-slate-400 flex flex-wrap items-center gap-x-4 gap-y-1\">" +
-            "<span class=\"font-bold text-slate-200 uppercase tracking-wider\">Individual Points Formula:</span>" +
-            "<span>Singles Win: <strong class=\"text-rdu-gold\">" + r.singlesWin + "</strong></span>" +
-            "<span>Singles Loss: <strong class=\"text-rdu-gold\">" + r.singlesLoss + "</strong></span>" +
-            "<span>Doubles Win: <strong class=\"text-rdu-gold\">" + r.doublesWin + " ea</strong></span>" +
-            "<span>Doubles Loss: <strong class=\"text-rdu-gold\">" + r.doublesLoss + " ea</strong></span>" +
-            "<span>Per Leg Won: <strong class=\"text-rdu-emerald\">+" + r.legWon + "</strong></span>" +
-          "</div>" +
-          "<div>" +
-            "<h3 class=\"text-xs font-black uppercase tracking-widest text-rdu-gold mb-2\">6 Singles Matches</h3>" +
-            "<div class=\"bg-rdu-surface/40 border border-rdu-border rounded-xl overflow-hidden\">" +
-              "<table class=\"w-full text-xs sm:text-sm border-collapse\"><tbody class=\"divide-y divide-rdu-border/50\">" + singlesRows + "</tbody></table>" +
-            "</div>" +
-          "</div>" +
-          "<div>" +
-            "<h3 class=\"text-xs font-black uppercase tracking-widest text-rdu-emerald mb-2\">3 Doubles Matches</h3>" +
-            "<div class=\"bg-rdu-surface/40 border border-rdu-border rounded-xl overflow-hidden\">" +
-              "<table class=\"w-full text-xs sm:text-sm border-collapse\"><tbody class=\"divide-y divide-rdu-border/50\">" + doublesRows + "</tbody></table>" +
-            "</div>" +
-          "</div>";
-      }
-
-      var modal = document.getElementById("scorecard-modal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-    function closeScorecardModal() {
-      var modal = document.getElementById("scorecard-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
     function renderLeaderboard() {
       var query = document.getElementById("player-search").value.trim().toLowerCase();
       var teamFilter = document.getElementById("player-team-filter").value;
       var thead = document.getElementById("leaderboard-head");
       var tbody = document.getElementById("leaderboard-body");
       var countEl = document.getElementById("leaderboard-count");
+      var top8Grid = document.getElementById("top8-grid");
+      var badge = document.getElementById("leaderboard-badge");
+      var subtitle = document.getElementById("leaderboard-subtitle");
 
       var isLive2027 = currentSeason === "2027";
-      var sourcePlayers = isLive2027 ? computeIndividualStatsFromFixtures(fixtures2027Demo) : playersData;
+      var sourcePlayers = isLive2027 ? computeIndividualStatsFromFixtures(fixtures2027Demo) : players2026;
 
-      if (isLive2027) {
-        thead.innerHTML =
-          "<tr class=\"bg-rdu-surface/90 border-b border-rdu-border text-[11px] font-bold uppercase tracking-wider text-slate-400\">" +
-            "<th class=\"py-3.5 px-3 text-center w-14\">Rank</th>" +
-            "<th class=\"py-3.5 px-3\">Player</th>" +
-            "<th class=\"py-3.5 px-3\">Team</th>" +
-            "<th class=\"py-3.5 px-2 text-center\">P</th>" +
-            "<th class=\"py-3.5 px-2 text-center\">W&ndash;L</th>" +
-            "<th class=\"py-3.5 px-2 text-center\">Sgl W&ndash;L</th>" +
-            "<th class=\"py-3.5 px-2 text-center\">Dbl W&ndash;L</th>" +
-            "<th class=\"py-3.5 px-2 text-center\">LF&ndash;LA</th>" +
-            "<th class=\"py-3.5 px-4 text-right text-rdu-gold w-24\">Pts</th>" +
-          "</tr>";
-      } else {
-        thead.innerHTML =
-          "<tr class=\"bg-rdu-surface/90 border-b border-rdu-border text-[11px] font-bold uppercase tracking-wider text-slate-400\">" +
-            "<th class=\"py-3.5 px-4 text-center w-16\">Rank</th>" +
-            "<th class=\"py-3.5 px-4\">Player</th>" +
-            "<th class=\"py-3.5 px-4\">Team</th>" +
-            "<th class=\"py-3.5 px-4 text-right text-rdu-gold w-28\">Points</th>" +
-          "</tr>";
+      if (badge) badge.textContent = isLive2027 ? "Live Scorecard Engine" : "As of 08/12/26";
+      if (subtitle) {
+        subtitle.textContent = isLive2027
+          ? "Auto-calculated directly from Spring 2027 Demo match scorecards (6 singles + 3 doubles per match)."
+          : "All 87 registered Reading Darts Union players ranked by total points. Top 8 qualify for the end-of-season Top 8 Battle.";
       }
 
-      var filtered = sourcePlayers.filter(function (p) {
-        if (teamFilter !== "All" && p.team !== teamFilter) return false;
-        if (query && p.name.toLowerCase().indexOf(query) === -1 && p.team.toLowerCase().indexOf(query) === -1) return false;
-        return true;
-      });
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = "<tr><td colspan=\"" + (isLive2027 ? "9" : "4") + "\" class=\"py-8 px-4 text-center text-slate-400\">No players found matching your search.</td></tr>";
-        countEl.textContent = "Showing 0 of " + sourcePlayers.length + " players";
-        return;
-      }
-
-      tbody.innerHTML = filtered.map(function (p) {
-        var rankStyle = "text-slate-400 font-bold";
-        if (p.rank === 1) rankStyle = "text-rdu-gold font-black";
-        else if (p.rank <= 3) rankStyle = "text-rdu-emerald font-black";
-        else if (p.rank <= 8) rankStyle = "text-white font-bold";
-
-        if (isLive2027) {
-          return (
-            "<tr class=\"hover:bg-rdu-surface/60 transition\">" +
-              "<td class=\"py-3 px-3 text-center " + rankStyle + "\">" + p.rank + "</td>" +
-              "<td class=\"py-3 px-3 font-semibold text-white\">" + escapeHtml(p.name) + "</td>" +
-              "<td class=\"py-3 px-3 text-slate-400\">" + escapeHtml(p.team) + "</td>" +
-              "<td class=\"py-3 px-2 text-center text-slate-300\">" + p.p + "</td>" +
-              "<td class=\"py-3 px-2 text-center font-semibold text-rdu-emerald\">" + p.w + "&ndash;" + p.l + "</td>" +
-              "<td class=\"py-3 px-2 text-center text-slate-300\">" + p.sW + "&ndash;" + p.sL + "</td>" +
-              "<td class=\"py-3 px-2 text-center text-slate-300\">" + p.dW + "&ndash;" + p.dL + "</td>" +
-              "<td class=\"py-3 px-2 text-center text-slate-400\">" + p.lf + "&ndash;" + p.la + "</td>" +
-              "<td class=\"py-3 px-4 text-right font-black text-rdu-gold\">" + p.points + "</td>" +
-            "</tr>"
-          );
-        }
-
-        return (
-          "<tr class=\"hover:bg-rdu-surface/60 transition\">" +
-            "<td class=\"py-3 px-4 text-center " + rankStyle + "\">" + p.rank + "</td>" +
-            "<td class=\"py-3 px-4 font-semibold text-white\">" + escapeHtml(p.name) + "</td>" +
-            "<td class=\"py-3 px-4 text-slate-400\">" + escapeHtml(p.team) + "</td>" +
-            "<td class=\"py-3 px-4 text-right font-black text-rdu-gold\">" + p.points + "</td>" +
-          "</tr>"
-        );
-      }).join("");
-
-      countEl.textContent = isLive2027
-        ? "Showing " + filtered.length + " of " + sourcePlayers.length + " players (auto-calculated from Spring 2027 Demo scorecards)"
-        : "Showing " + filtered.length + " of " + sourcePlayers.length + " players (Winter 2026 Archive)";
-
-      var top8Grid = document.getElementById("top8-grid");
       if (top8Grid) {
         var top8 = sourcePlayers.slice(0, 8);
         top8Grid.innerHTML = top8.map(function (p) {
-          var badgeTone = p.rank <= 3
+          var tone = p.rank <= 3
             ? "border-rdu-gold/50 bg-rdu-gold/10 text-rdu-gold"
             : "border-rdu-border bg-rdu-surface text-slate-300";
           return (
-            "<div class=\"flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border " + badgeTone + "\">" +
+            "<div class=\"flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border " + tone + "\">" +
               "<div class=\"flex items-center gap-2.5 min-w-0\">" +
                 "<span class=\"text-xs font-black w-5 text-center shrink-0\">" + p.rank + "</span>" +
                 "<div class=\"min-w-0\">" +
@@ -1367,53 +1157,92 @@
         }).join("");
       }
 
-      if (filtered.length > 0 && teamFilter === "All" && !query) {
-        tbody.innerHTML = filtered.map(function (p) {
-          var rankStyle = "text-slate-400 font-bold";
-          if (p.rank === 1) rankStyle = "text-rdu-gold font-black";
-          else if (p.rank <= 3) rankStyle = "text-rdu-emerald font-black";
-          else if (p.rank <= 8) rankStyle = "text-white font-bold";
-
-          var qBadge = p.rank <= 8
-            ? " <span class=\"ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-rdu-gold/15 text-rdu-gold border border-rdu-gold/30\">Top 8</span>"
-            : "";
-
-          var rowHtml = isLive2027
-            ? "<tr class=\"hover:bg-rdu-surface/60 transition" + (p.rank === 8 ? " border-b-2 border-b-rdu-gold/70" : "") + "\">" +
-                "<td class=\"py-3 px-3 text-center " + rankStyle + "\">" + p.rank + "</td>" +
-                "<td class=\"py-3 px-3 font-semibold text-white\">" + escapeHtml(p.name) + qBadge + "</td>" +
-                "<td class=\"py-3 px-3 text-slate-400\">" + escapeHtml(p.team) + "</td>" +
-                "<td class=\"py-3 px-2 text-center text-slate-300\">" + p.p + "</td>" +
-                "<td class=\"py-3 px-2 text-center font-semibold text-rdu-emerald\">" + p.w + "&ndash;" + p.l + "</td>" +
-                "<td class=\"py-3 px-2 text-center text-slate-300\">" + p.sW + "&ndash;" + p.sL + "</td>" +
-                "<td class=\"py-3 px-2 text-center text-slate-300\">" + p.dW + "&ndash;" + p.dL + "</td>" +
-                "<td class=\"py-3 px-2 text-center text-slate-400\">" + p.lf + "&ndash;" + p.la + "</td>" +
-                "<td class=\"py-3 px-4 text-right font-black text-rdu-gold\">" + p.points + "</td>" +
-              "</tr>"
-            : "<tr class=\"hover:bg-rdu-surface/60 transition" + (p.rank === 8 ? " border-b-2 border-b-rdu-gold/70" : "") + "\">" +
-                "<td class=\"py-3 px-4 text-center " + rankStyle + "\">" + p.rank + "</td>" +
-                "<td class=\"py-3 px-4 font-semibold text-white\">" + escapeHtml(p.name) + qBadge + "</td>" +
-                "<td class=\"py-3 px-4 text-slate-400\">" + escapeHtml(p.team) + "</td>" +
-                "<td class=\"py-3 px-4 text-right font-black text-rdu-gold\">" + p.points + "</td>" +
-              "</tr>";
-
-          if (p.rank === 8) {
-            rowHtml +=
-              "<tr class=\"bg-rdu-gold/10\">" +
-                "<td colspan=\"" + (isLive2027 ? "9" : "4") + "\" class=\"py-1.5 px-4 text-center text-[10px] font-black uppercase tracking-widest text-rdu-gold\">" +
-                  "&uarr; Qualified for Top 8 Battle &uarr;" +
-                "</td>" +
-              "</tr>";
-          }
-          return rowHtml;
-        }).join("");
+      if (isLive2027) {
+        thead.innerHTML =
+          "<tr class=\"bg-rdu-surface border-b border-rdu-border text-[11px] font-bold uppercase tracking-wider text-slate-400\">" +
+            "<th class=\"py-3.5 px-3 text-center w-14\">Rank</th>" +
+            "<th class=\"py-3.5 px-3\">Player</th>" +
+            "<th class=\"py-3.5 px-3\">Team</th>" +
+            "<th class=\"py-3.5 px-2 text-center\">P</th>" +
+            "<th class=\"py-3.5 px-2 text-center\">W&ndash;L</th>" +
+            "<th class=\"py-3.5 px-2 text-center\">Sgl W&ndash;L</th>" +
+            "<th class=\"py-3.5 px-2 text-center\">Dbl W&ndash;L</th>" +
+            "<th class=\"py-3.5 px-2 text-center\">LF&ndash;LA</th>" +
+            "<th class=\"py-3.5 px-4 text-right text-rdu-gold w-24\">Pts</th>" +
+          "</tr>";
+      } else {
+        thead.innerHTML =
+          "<tr class=\"bg-rdu-surface border-b border-rdu-border text-[11px] font-bold uppercase tracking-wider text-slate-400\">" +
+            "<th class=\"py-3.5 px-4 text-center w-16\">Rank</th>" +
+            "<th class=\"py-3.5 px-4\">Player</th>" +
+            "<th class=\"py-3.5 px-4\">Team</th>" +
+            "<th class=\"py-3.5 px-4 text-right text-rdu-gold w-28\">Points</th>" +
+          "</tr>";
       }
+var filtered = sourcePlayers.filter(function (p) {
+        if (teamFilter !== "All" && p.team !== teamFilter) return false;
+        if (query && p.name.toLowerCase().indexOf(query) === -1 && p.team.toLowerCase().indexOf(query) === -1) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = "<tr><td colspan=\"" + (isLive2027 ? "9" : "4") + "\" class=\"py-8 px-4 text-center text-slate-400\">No players found matching your search.</td></tr>";
+        countEl.textContent = "Showing 0 of " + sourcePlayers.length + " players";
+        return;
+      }
+
+      var showCutoff = (teamFilter === "All" && !query);
+      tbody.innerHTML = filtered.map(function (p) {
+        var rankStyle = "text-slate-400 font-bold";
+        if (p.rank === 1) rankStyle = "text-rdu-gold font-black";
+        else if (p.rank <= 3) rankStyle = "text-rdu-emerald font-black";
+        else if (p.rank <= 8) rankStyle = "text-white font-bold";
+
+        var qBadge = p.rank <= 8
+          ? " <span class=\"ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-rdu-gold/15 text-rdu-gold border border-rdu-gold/30\">Top 8</span>"
+          : "";
+
+        var cutoffClass = (showCutoff && p.rank === 8) ? " border-b-2 border-b-rdu-gold/70" : "";
+
+        var rowHtml = isLive2027
+          ? "<tr class=\"hover:bg-rdu-surface/60 transition" + cutoffClass + "\">" +
+              "<td class=\"py-3 px-3 text-center " + rankStyle + "\">" + p.rank + "</td>" +
+              "<td class=\"py-3 px-3 font-semibold text-white\">" + escapeHtml(p.name) + qBadge + "</td>" +
+              "<td class=\"py-3 px-3 text-slate-400\">" + escapeHtml(p.team) + "</td>" +
+              "<td class=\"py-3 px-2 text-center text-slate-300\">" + p.p + "</td>" +
+              "<td class=\"py-3 px-2 text-center font-semibold text-rdu-emerald\">" + p.w + "&ndash;" + p.l + "</td>" +
+              "<td class=\"py-3 px-2 text-center text-slate-300\">" + p.sW + "&ndash;" + p.sL + "</td>" +
+              "<td class=\"py-3 px-2 text-center text-slate-300\">" + p.dW + "&ndash;" + p.dL + "</td>" +
+              "<td class=\"py-3 px-2 text-center text-slate-400\">" + p.lf + "&ndash;" + p.la + "</td>" +
+              "<td class=\"py-3 px-4 text-right font-black text-rdu-gold\">" + p.points + "</td>" +
+            "</tr>"
+          : "<tr class=\"hover:bg-rdu-surface/60 transition" + cutoffClass + "\">" +
+              "<td class=\"py-3 px-4 text-center " + rankStyle + "\">" + p.rank + "</td>" +
+              "<td class=\"py-3 px-4 font-semibold text-white\">" + escapeHtml(p.name) + qBadge + "</td>" +
+              "<td class=\"py-3 px-4 text-slate-400\">" + escapeHtml(p.team) + "</td>" +
+              "<td class=\"py-3 px-4 text-right font-black text-rdu-gold\">" + p.points + "</td>" +
+            "</tr>";
+
+        if (showCutoff && p.rank === 8) {
+          rowHtml +=
+            "<tr class=\"bg-rdu-gold/10\">" +
+              "<td colspan=\"" + (isLive2027 ? "9" : "4") + "\" class=\"py-1.5 px-4 text-center text-[10px] font-black uppercase tracking-widest text-rdu-gold\">" +
+                "&uarr; Top 8 Battle Qualification Line &uarr;" +
+              "</td>" +
+            "</tr>";
+        }
+        return rowHtml;
+      }).join("");
+
+      countEl.textContent = isLive2027
+        ? "Showing " + filtered.length + " of " + sourcePlayers.length + " players (auto-calculated from Spring 2027 Demo scorecards)"
+        : "Showing " + filtered.length + " of " + sourcePlayers.length + " players (Winter 2026 Archive)";
     }
 
     function renderTeams() {
       var grid = document.getElementById("teams-grid");
       grid.innerHTML = teamsData.map(function (t) {
-        var squadCount = playersData.filter(function (p) { return p.team === t.name; }).length;
+        var squadCount = players2026.filter(function (p) { return p.team === t.name; }).length;
         return (
           "<button type=\"button\" data-team=\"" + escapeHtml(t.name) + "\" class=\"team-card text-left bg-rdu-card border border-rdu-border rounded-2xl overflow-hidden hover:border-rdu-gold/60 hover:-translate-y-0.5 transition group flex flex-col\">" +
             "<div class=\"h-2 w-full bg-gradient-to-r " + t.accent + "\"></div>" +
@@ -1427,178 +1256,245 @@
               "<div class=\"text-xs font-bold text-rdu-gold mt-2 flex-1\">Captain: " + escapeHtml(t.captain) + "</div>" +
               "<div class=\"mt-4 pt-3 border-t border-rdu-border/60 flex items-center justify-between text-xs\">" +
                 "<span class=\"text-rdu-emerald font-bold\">View Squad &rarr;</span>" +
-                "<span class=\"text-slate-500\">" + escapeHtml(t.note) + "</span>" +
+                "<span class=\"text-slate-500 text-right\">" + escapeHtml(t.note) + "</span>" +
               "</div>" +
             "</div>" +
           "</button>"
         );
       }).join("");
 
-      var cards = grid.querySelectorAll(".team-card");
-      cards.forEach(function (card) {
+      grid.querySelectorAll(".team-card").forEach(function (card) {
         card.addEventListener("click", function () {
           openTeamModal(card.getAttribute("data-team"));
         });
       });
     }
-
-    function openTeamModal(teamName) {
+    
+          function openTeamModal(teamName) {
       var team = teamsData.find(function (t) { return t.name === teamName; });
       if (!team) return;
 
-      var squad = playersData
+      var squad = players2026
         .filter(function (p) { return p.team === teamName; })
-        .sort(function (a, b) { return b.points - a.points; });
+        .sort(function (a, b) { return b.pts - a.pts; });
 
-      document.getElementById("modal-team-name").textContent = team.name;
-      document.getElementById("modal-team-venue").textContent = team.venue;
-      document.getElementById("modal-team-address").textContent = team.address;
-      document.getElementById("modal-team-captain").textContent = "Captain: " + team.captain;
-      document.getElementById("modal-squad-count").textContent = squad.length + " Registered Players";
-      document.getElementById("modal-maps-link").setAttribute("href", getMapsUrl(team));
-
-      var body = document.getElementById("modal-squad-body");
-      body.innerHTML = squad.map(function (p) {
+      var body = document.getElementById("team-modal-body");
+      var rows = squad.map(function (p) {
         return (
-          "<tr class=\"hover:bg-rdu-surface/50\">" +
-            "<td class=\"py-2.5 px-2 text-center text-slate-400 font-bold\">#" + p.rank + "</td>" +
-            "<td class=\"py-2.5 px-2 font-semibold text-white\">" + escapeHtml(p.name) + "</td>" +
-            "<td class=\"py-2.5 px-2 text-right font-black text-rdu-gold\">" + p.points + "</td>" +
+          "<tr class=\"border-b border-rdu-border/50 last:border-0\">" +
+            "<td class=\"py-2 pr-3 text-slate-400 font-semibold\">#" + p.rank + "</td>" +
+            "<td class=\"py-2 pr-3 font-semibold text-white\">" + escapeHtml(p.name) + "</td>" +
+            "<td class=\"py-2 text-right font-black text-rdu-gold\">" + p.pts + "</td>" +
           "</tr>"
         );
       }).join("");
 
-      var modal = document.getElementById("team-modal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
+      body.innerHTML =
+        "<div class=\"h-2 w-full bg-gradient-to-r " + team.accent + "\"></div>" +
+        "<div class=\"p-5 sm:p-6\">" +
+          "<div class=\"flex items-start justify-between gap-4\">" +
+            "<div>" +
+              "<h2 class=\"text-2xl font-black text-white\">" + escapeHtml(team.name) + "</h2>" +
+              "<p class=\"text-sm font-semibold text-slate-200 mt-1\">" + escapeHtml(team.venue) + "</p>" +
+              "<p class=\"text-xs text-slate-400 mt-0.5\">" + escapeHtml(team.address) + "</p>" +
+              "<p class=\"text-xs font-bold text-rdu-gold mt-2\">Captain: " + escapeHtml(team.captain) + "</p>" +
+            "</div>" +
+            "<button type=\"button\" data-close=\"team-modal\" class=\"px-3 py-1.5 rounded-lg bg-rdu-surface border border-rdu-border text-xs font-bold text-slate-300 hover:text-white\">Close</button>" +
+          "</div>" +
+          "<div class=\"mt-4 flex flex-wrap gap-2\">" +
+            "<a href=\"" + escapeHtml(team.mapsUrl) + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rdu-emerald/15 border border-rdu-emerald/40 text-rdu-emerald text-xs font-bold hover:bg-rdu-emerald/25 transition\">Open in Google Maps &rarr;</a>" +
+          "</div>" +
+          "<div class=\"mt-5\">" +
+            "<h3 class=\"text-xs uppercase tracking-wider text-slate-400 font-bold mb-2\">Winter 2026 Squad (" + squad.length + " Players)</h3>" +
+            "<div class=\"max-h-72 overflow-y-auto bg-rdu-surface/60 border border-rdu-border rounded-xl px-4 py-2\">" +
+              "<table class=\"w-full text-sm\">" +
+                "<thead><tr class=\"border-b border-rdu-border text-[11px] uppercase text-slate-500\"><th class=\"py-2 text-left\">Rank</th><th class=\"py-2 text-left\">Player</th><th class=\"py-2 text-right\">Pts</th></tr></thead>" +
+                "<tbody>" + rows + "</tbody>" +
+              "</table>" +
+            "</div>" +
+          "</div>" +
+        "</div>";
+
+      document.getElementById("team-modal").classList.remove("hidden");
     }
 
-    function closeTeamModal() {
-      var modal = document.getElementById("team-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
+    function openScorecardModal(matchId) {
+      var list = currentSeason === "2026" ? fixtures2026 : fixtures2027Demo;
+      var m = list.find(function (x) { return x.id === matchId; });
+      if (!m) return;
+
+      var body = document.getElementById("scorecard-modal-body");
+      var content = "";
+
+      if (currentSeason === "2026" || !m.scorecard) {
+        content =
+          "<div class=\"p-6 bg-rdu-surface/60 border border-rdu-border rounded-xl text-center\">" +
+            "<p class=\"text-sm text-slate-300 font-semibold\">Archive Match Result</p>" +
+            "<p class=\"text-xs text-slate-400 mt-1\">Detailed 6 singles &amp; 3 doubles leg scorecards are enabled for Spring 2027 onwards.</p>" +
+          "</div>";
+      } else {
+        var sRows = m.scorecard.singles.map(function (s, idx) {
+          return (
+            "<tr class=\"border-b border-rdu-border/50 last:border-0 text-sm\">" +
+              "<td class=\"py-2 pr-2 text-slate-500 font-bold\">S" + (idx + 1) + "</td>" +
+              "<td class=\"py-2 pr-2 " + (s.homeLegs > s.awayLegs ? "text-white font-bold" : "text-slate-300") + "\">" + escapeHtml(s.homePlayer) + "</td>" +
+              "<td class=\"py-2 px-2 text-center font-black text-rdu-gold whitespace-nowrap\">" + s.homeLegs + " &ndash; " + s.awayLegs + "</td>" +
+              "<td class=\"py-2 pl-2 text-right " + (s.awayLegs > s.homeLegs ? "text-white font-bold" : "text-slate-300") + "\">" + escapeHtml(s.awayPlayer) + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+
+        var dRows = m.scorecard.doubles.map(function (d, idx) {
+          return (
+            "<tr class=\"border-b border-rdu-border/50 last:border-0 text-sm\">" +
+              "<td class=\"py-2 pr-2 text-slate-500 font-bold\">D" + (idx + 1) + "</td>" +
+              "<td class=\"py-2 pr-2 " + (d.homeLegs > d.awayLegs ? "text-white font-bold" : "text-slate-300") + "\">" + escapeHtml(d.homePair) + "</td>" +
+              "<td class=\"py-2 px-2 text-center font-black text-rdu-gold whitespace-nowrap\">" + d.homeLegs + " &ndash; " + d.awayLegs + "</td>" +
+              "<td class=\"py-2 pl-2 text-right " + (d.awayLegs > d.homeLegs ? "text-white font-bold" : "text-slate-300") + "\">" + escapeHtml(d.awayPair) + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+
+        content =
+          "<div class=\"space-y-4\">" +
+            "<div>" +
+              "<h4 class=\"text-xs uppercase tracking-wider text-slate-400 font-bold mb-2\">Singles (6 Matches)</h4>" +
+              "<div class=\"bg-rdu-surface/60 border border-rdu-border rounded-xl px-4 py-1 overflow-x-auto\">" +
+                "<table class=\"w-full\"><tbody>" + sRows + "</tbody></table>" +
+              "</div>" +
+            "</div>" +
+            "<div>" +
+              "<h4 class=\"text-xs uppercase tracking-wider text-slate-400 font-bold mb-2\">Doubles (3 Matches)</h4>" +
+              "<div class=\"bg-rdu-surface/60 border border-rdu-border rounded-xl px-4 py-1 overflow-x-auto\">" +
+                "<table class=\"w-full\"><tbody>" + dRows + "</tbody></table>" +
+              "</div>" +
+            "</div>" +
+          "</div>";
+      }
+
+      body.innerHTML =
+        "<div class=\"p-5 sm:p-6\">" +
+          "<div class=\"flex items-start justify-between gap-4\">" +
+            "<div>" +
+              "<span class=\"text-[11px] uppercase tracking-wider font-bold text-rdu-gold\">" + escapeHtml(m.comp) + " &bull; " + escapeHtml(m.date) + "</span>" +
+              "<h2 class=\"text-xl sm:text-2xl font-black text-white mt-1\">" + escapeHtml(m.home) + " <span class=\"text-rdu-gold mx-1\">" + m.homeScore + "&ndash;" + m.awayScore + "</span> " + escapeHtml(m.away) + "</h2>" +
+            "</div>" +
+            "<button type=\"button\" data-close=\"scorecard-modal\" class=\"px-3 py-1.5 rounded-lg bg-rdu-surface border border-rdu-border text-xs font-bold text-slate-300 hover:text-white\">Close</button>" +
+          "</div>" +
+          "<div class=\"mt-5\">" + content + "</div>" +
+        "</div>";
+
+      document.getElementById("scorecard-modal").classList.remove("hidden");
     }
 
     function renderHistory() {
-      var grid = document.getElementById("history-grid");
-      grid.innerHTML = historyData.map(function (h) {
-        var badgeCls = h.status === "Champions Crowned"
-          ? "bg-rdu-gold/15 text-rdu-gold border-rdu-gold/40"
-          : "bg-rdu-surface text-slate-400 border-rdu-border";
+      var list = document.getElementById("history-list");
+      list.innerHTML = historyData.map(function (h) {
         return (
-          "<div class=\"bg-rdu-card border border-rdu-border rounded-2xl p-5 flex flex-col gap-3\">" +
-            "<div class=\"flex items-center justify-between gap-2\">" +
+          "<div class=\"bg-rdu-card border border-rdu-border rounded-2xl p-5 sm:p-6\">" +
+            "<div class=\"flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-rdu-border\">" +
               "<h3 class=\"text-xl font-black text-white\">" + escapeHtml(h.season) + "</h3>" +
-              "<span class=\"px-2.5 py-0.5 rounded-full border text-[10px] font-bold uppercase tracking-wider " + badgeCls + "\">" + escapeHtml(h.status) + "</span>" +
+              "<span class=\"px-2.5 py-1 rounded-full bg-rdu-gold/15 border border-rdu-gold/40 text-rdu-gold text-xs font-bold\">Roll of Honour</span>" +
             "</div>" +
-            "<div class=\"space-y-2.5 pt-2 border-t border-rdu-border/60 text-sm\">" +
-              "<div><div class=\"text-[11px] uppercase tracking-wider text-slate-400 font-bold\">League Champion</div><div class=\"font-bold text-rdu-gold mt-0.5\">" + escapeHtml(h.leagueChampion) + "</div></div>" +
-              "<div><div class=\"text-[11px] uppercase tracking-wider text-slate-400 font-bold\">Cup Winner</div><div class=\"font-semibold text-rdu-emerald mt-0.5\">" + escapeHtml(h.cupWinner) + "</div></div>" +
-              "<div><div class=\"text-[11px] uppercase tracking-wider text-slate-400 font-bold\">Top 8 Battle</div><div class=\"font-semibold text-rdu-crimson mt-0.5\">" + escapeHtml(h.top8Winner || "TBC") + "</div></div>" +
-              "<div><div class=\"text-[11px] uppercase tracking-wider text-slate-400 font-bold\">Individual Leader</div><div class=\"font-semibold text-white mt-0.5\">" + escapeHtml(h.topScorer) + "</div></div>" +
+            "<div class=\"grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4\">" +
+              "<div class=\"bg-rdu-surface/60 border border-rdu-border rounded-xl p-4\">" +
+                "<div class=\"text-[11px] uppercase tracking-wider text-slate-400 font-bold\">League Winner</div>" +
+                "<div class=\"text-base font-black text-white mt-1\">" + escapeHtml(h.leagueWinner) + "</div>" +
+              "</div>" +
+              "<div class=\"bg-rdu-surface/60 border border-rdu-border rounded-xl p-4\">" +
+                "<div class=\"text-[11px] uppercase tracking-wider text-slate-400 font-bold\">Cup Winner</div>" +
+                "<div class=\"text-base font-black text-rdu-emerald mt-1\">" + escapeHtml(h.cupWinner) + "</div>" +
+                "<div class=\"text-xs text-slate-400 mt-0.5\">" + escapeHtml(h.cupScore) + "</div>" +
+              "</div>" +
+              "<div class=\"bg-rdu-surface/60 border border-rdu-border rounded-xl p-4\">" +
+                "<div class=\"text-[11px] uppercase tracking-wider text-slate-400 font-bold\">Individual Winner</div>" +
+                "<div class=\"text-base font-black text-rdu-gold mt-1\">" + escapeHtml(h.individualWinner) + "</div>" +
+              "</div>" +
+              "<div class=\"bg-rdu-surface/60 border border-rdu-border rounded-xl p-4\">" +
+                "<div class=\"text-[11px] uppercase tracking-wider text-slate-400 font-bold\">Top 8 Battle</div>" +
+                "<div class=\"text-base font-black text-white mt-1\">" + escapeHtml(h.top8Winner) + "</div>" +
+              "</div>" +
             "</div>" +
           "</div>"
         );
       }).join("");
     }
 
-    // =========================================================================
-    // 7. TAB SWITCHING & INITIALIZATION
-    // =========================================================================
-    function switchTab(tabName) {
-      var buttons = document.querySelectorAll(".tab-btn");
-      buttons.forEach(function (btn) {
-        if (btn.getAttribute("data-tab") === tabName) {
-          btn.classList.add("active");
-        } else {
-          btn.classList.remove("active");
-        }
-      });
+    function renderAll() {
+      renderLeagueTable();
+      populateFixtureFilters();
+      renderFixtures();
+      renderLeaderboard();
+      renderTeams();
+      renderHistory();
+    }
 
-      var panels = document.querySelectorAll(".tab-panel");
-      panels.forEach(function (panel) {
-        if (panel.id === "tab-" + tabName) {
-          panel.classList.remove("hidden");
-        } else {
-          panel.classList.add("hidden");
-        }
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-panel").forEach(function (panel) {
+        panel.classList.add("hidden");
+      });
+      var target = document.getElementById("tab-" + tabId);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        var active = btn.getAttribute("data-tab") === tabId;
+        btn.classList.toggle("bg-rdu-crimson", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("shadow-md", active);
+        btn.classList.toggle("text-slate-300", !active);
+        btn.classList.toggle("hover:text-white", !active);
+        btn.classList.toggle("hover:bg-rdu-card", !active);
       });
     }
 
     document.addEventListener("DOMContentLoaded", function () {
-      try {
-        var dismissBtn = document.getElementById("rdu-error-dismiss");
-        if (dismissBtn) {
-          dismissBtn.addEventListener("click", function () {
-            document.getElementById("rdu-error-banner").classList.add("hidden");
-          });
-        }
-
-        document.querySelectorAll(".tab-btn").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            switchTab(btn.getAttribute("data-tab"));
-          });
-        });
-
-        document.getElementById("jump-to-fixtures").addEventListener("click", function () {
-          switchTab("fixtures");
-        });
-
-        populateFixtureFilters();
-        renderLeagueTable();
-        renderFixtures();
-        renderLeaderboard();
-        renderTeams();
-        renderHistory();
-
-        document.getElementById("filter-comp").addEventListener("change", renderFixtures);
-        document.getElementById("filter-team").addEventListener("change", renderFixtures);
-        document.getElementById("filter-week").addEventListener("change", renderFixtures);
-
-        document.getElementById("player-search").addEventListener("input", renderLeaderboard);
-        document.getElementById("player-team-filter").addEventListener("change", renderLeaderboard);
-
-        document.getElementById("close-modal-btn").addEventListener("click", closeTeamModal);
-        document.getElementById("team-modal").addEventListener("click", function (e) {
-          if (e.target === this) closeTeamModal();
-        });
-
-        document.getElementById("close-sc-modal-btn").addEventListener("click", closeScorecardModal);
-        document.getElementById("scorecard-modal").addEventListener("click", function (e) {
-          if (e.target === this) closeScorecardModal();
-        });
-
-        document.getElementById("season-select").addEventListener("change", function (e) {
-          currentSeason = e.target.value;
-          var pill = document.getElementById("season-status-pill");
-          var subtitle = document.getElementById("header-subtitle");
-          if (pill) {
-            pill.textContent = currentSeason === "2027"
-              ? "Viewing Spring 2027 Demo • Live League & Individual tables from scorecards"
-              : "Viewing Winter 2026 Archive • Ends Dec 2026 • Static 87-player leaderboard";
+      var seasonSelect = document.getElementById("season-select");
+      if (seasonSelect) {
+        seasonSelect.value = currentSeason;
+        seasonSelect.addEventListener("change", function () {
+          currentSeason = seasonSelect.value;
+          var label = document.getElementById("season-status");
+          if (label) {
+            label.textContent = currentSeason === "2026"
+              ? "Winter 2026 Archive"
+              : "Spring 2027 Live Demo";
           }
-          if (subtitle) {
-            subtitle.textContent = currentSeason === "2027"
-              ? "Spring 2027 Season (Demo) • Reading, Berkshire"
-              : "Winter 2026 Season • Reading, Berkshire";
-          }
-          populateFixtureFilters();
-          renderLeagueTable();
-          renderFixtures();
-          renderLeaderboard();
+          renderAll();
         });
-
-        document.addEventListener("keydown", function (e) {
-          if (e.key === "Escape") {
-            closeTeamModal();
-            closeScorecardModal();
-          }
-        });
-      } catch (err) {
-        showRduError("Failed to initialize RDU site: " + (err && err.message ? err.message : String(err)));
       }
+
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      ["fixture-week-filter", "fixture-team-filter", "fixture-comp-filter"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener("change", renderFixtures);
+      });
+
+      var searchEl = document.getElementById("player-search");
+      if (searchEl) searchEl.addEventListener("input", renderLeaderboard);
+
+      var teamFilterEl = document.getElementById("player-team-filter");
+      if (teamFilterEl) teamFilterEl.addEventListener("change", renderLeaderboard);
+
+      document.addEventListener("click", function (e) {
+        var closeBtn = e.target.closest("[data-close]");
+        if (closeBtn) {
+          var modalId = closeBtn.getAttribute("data-close");
+          var modal = document.getElementById(modalId);
+          if (modal) modal.classList.add("hidden");
+        }
+        if (e.target.id === "team-modal" || e.target.id === "scorecard-modal") {
+          e.target.classList.add("hidden");
+        }
+      });
+
+      renderAll();
+      switchTab("league");
     });
   </script>
 </body>
 </html>
-```
