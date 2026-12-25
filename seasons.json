@@ -1,0 +1,12 @@
+[
+  {
+    "id": "spring-2026",
+    "label": "Spring 2026",
+    "file": "data/spring-2026.json"
+  },
+  {
+    "id": "winter-2026",
+    "label": "Winter 2026",
+    "file": "data/winter-2026.json"
+  }
+]
