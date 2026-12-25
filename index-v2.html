@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reading Darts Union (RDU)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            rdu: {
+              bg: "#0b0f17",
+              surface: "#121826",
+              card: "#171f30",
+              border: "#263149",
+              crimson: "#dc2626",
+              emerald: "#10b981",
+              gold: "#f59e0b"
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-rdu-bg text-slate-100 min-h-screen antialiased selection:bg-rdu-crimson selection:text-white">
+  <div id="runtime-error-banner" class="hidden bg-red-950 border-b border-red-500 text-red-100 px-4 py-3 text-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <span id="runtime-error-text"></span>
+      <button type="button" onclick="document.getElementById('runtime-error-banner').classList.add('hidden')" class="px-2.5 py-1 rounded bg-red-800 text-xs font-bold">Dismiss</button>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-30 bg-rdu-surface/95 backdrop-blur border-b border-rdu-border">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-rdu-crimson via-rdu-gold to-rdu-emerald p-[2px] shrink-0">
+          <div class="w-full h-full rounded-[10px] bg-rdu-bg flex items-center justify-center font-black text-rdu-gold text-sm tracking-tight">RDU</div>
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white">Reading Darts Union</h1>
+          <p class="text-xs text-slate-400">Spring &amp; Winter Seasons &bull; Top 8 Battle &bull; Reading &amp; Caversham</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <label for="season-select" class="text-xs font-bold uppercase tracking-wider text-slate-400">Season</label>
+        <select id="season-select" class="bg-rdu-card border border-rdu-border rounded-xl px-3 py-2 text-sm font-semibold text-white focus:outline-none focus:border-rdu-gold">
+          <option value="2026">Winter 2026 (Archive)</option>
+          <option value="2027">Spring 2027 (Demo &mdash; Live Scorecard Engine)</option>
+        </select>
+        <span id="season-status" class="px-2.5 py-1 rounded-full bg-rdu-emerald/15 border border-rdu-emerald/40 text-rdu-emerald text-xs font-bold">Winter 2026 Archive</span>
+      </div>
+    </div>
+
+    <nav class="max-w-7xl mx-auto px-4 pb-3 flex gap-1.5 overflow-x-auto" aria-label="Primary Tabs">
+      <button type="button" data-tab="league" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition">League Table</button>
+      <button type="button" data-tab="fixtures" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition">Fixtures &amp; Results</button>
+      <button type="button" data-tab="leaderboard" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition">Individual Leaderboard</button>
+      <button type="button" data-tab="teams" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition">Meet the Teams</button>
+      <button type="button" data-tab="history" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition">History</button>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+    <section id="tab-league" class="tab-panel space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h2 class="text-2xl font-black text-white">League Table</h2>
+          <p id="league-subtitle" class="text-sm text-slate-400">Auto-calculated from League Match results.</p>
+        </div>
+      </div>
+      <div class="bg-rdu-card border border-rdu-border rounded-2xl overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-rdu-border text-[11px] uppercase tracking-wider text-slate-400 bg-rdu-surface/60">
+              <th class="py-3 px-4 text-left">Pos</th>
+              <th class="py-3 px-4 text-left">Team</th>
+              <th class="py-3 px-3 text-center">P</th>
+              <th class="py-3 px-3 text-center">W</th>
+              <th class="py-3 px-3 text-center">L</th>
+              <th class="py-3 px-3 text-center">LF</th>
+              <th class="py-3 px-3 text-center">LA</th>
+              <th class="py-3 px-3 text-center">LD</th>
+              <th class="py-3 px-4 text-right">Pts</th>
+              <th class="py-3 px-4 text-right">Form</th>
+            </tr>
+          </thead>
+          <tbody id="league-table-body"></tbody>
+        </table>
+      </div>
+      <div class="bg-rdu-surface/70 border border-rdu-border rounded-xl px-4 py-3 text-xs text-slate-300 flex flex-wrap gap-x-6 gap-y-1">
+        <span><strong class="text-rdu-gold">9-0 win:</strong> 4 pts</span>
+        <span><strong class="text-rdu-gold">8-1 / 7-2 win:</strong> 3 pts</span>
+        <span><strong class="text-rdu-gold">6-3 / 5-4 win:</strong> 2 pts</span>
+        <span><strong class="text-rdu-emerald">5-4 loss:</strong> 1 pt</span>
+        <span><strong class="text-slate-400">Other loss:</strong> 0 pts</span>
+      </div>
+    </section>
+
+    <section id="tab-fixtures" class="tab-panel hidden space-y-4">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-white">Fixtures &amp; Results</h2>
+          <p class="text-sm text-slate-400">Filter by week, team, or competition. Click any match for scorecard details.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <select id="fixture-week-filter" class="bg-rdu-card border border-rdu-border rounded-xl px-3 py-2 text-sm text-white"></select>
+          <select id="fixture-team-filter" class="bg-rdu-card border border-rdu-border rounded-xl px-3 py-2 text-sm text-white"></select>
+          <select id="fixture-comp-filter" class="bg-rdu-card border border-rdu-border rounded-xl px-3 py-2 text-sm text-white">
+            <option value="ALL">All Competitions</option>
+            <option value="League">League Matches</option>
+            <option value="Cup">Cup Matches</option>
+            <option value="Top8">Top 8 Battle</option>
+          </select>
+        </div>
+      </div>
+      <div id="fixtures-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <section id="tab-leaderboard" class="tab-panel hidden space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-white">Individual Leaderboard</h2>
+          <p id="leaderboard-subtitle" class="text-sm text-slate-400">Top 8 qualify for the seasonal Top 8 Battle.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <input id="player-search" type="search" placeholder="Search player..." class="bg-rdu-card border border-rdu-border rounded-xl px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-rdu-gold" />
+          <select id="player-team-filter" class="bg-rdu-card border border-rdu-border rounded-xl px-3 py-2 text-sm text-white"></select>
+        </div>
+      </div>
+      <div id="top8-qualifiers" class="bg-gradient-to-r from-rdu-gold/15 via-rdu-card to-rdu-emerald/15 border border-rdu-gold/40 rounded-2xl p-4">
+        <div class="text-xs uppercase tracking-wider font-black text-rdu-gold mb-2">Top 8 Battle Qualifiers</div>
+        <div id="top8-pills" class="flex flex-wrap gap-2"></div>
+      </div>
+      <div class="bg-rdu-card border border-rdu-border rounded-2xl overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-rdu-border text-[11px] uppercase tracking-wider text-slate-400 bg-rdu-surface/60">
+              <th class="py-3 px-4 text-left">Rank</th>
+              <th class="py-3 px-4 text-left">Player</th>
+              <th class="py-3 px-4 text-left">Team</th>
+              <th class="py-3 px-4 text-right">Points</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-teams" class="tab-panel hidden space-y-4">
+      <div>
+        <h2 class="text-2xl font-black text-white">Meet the Teams</h2>
+        <p class="text-sm text-slate-400">Pub venues, Reading &amp; Caversham addresses, captains, and clickable squads.</p>
+      </div>
+      <div id="teams-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <section id="tab-history" class="tab-panel hidden space-y-4">
+      <div>
+        <h2 class="text-2xl font-black text-white">History &amp; Roll of Honour</h2>
+        <p class="text-sm text-slate-400">Spring &amp; Winter seasons, Cup winners, Individual champions, and Top 8 Battle winners.</p>
+      </div>
+      <div id="history-list" class="space-y-4"></div>
+    </section>
+  </main>
+
+  <div id="team-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm p-4 flex items-center justify-center overflow-y-auto">
+    <div id="team-modal-body" class="bg-rdu-card border border-rdu-border rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl my-auto"></div>
+  </div>
+
+  <div id="scorecard-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm p-4 flex items-center justify-center overflow-y-auto">
+    <div id="scorecard-modal-body" class="bg-rdu-card border border-rdu-border rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl my-auto"></div>
+  </div>
+
+  <script>
+    window.onerror = function (msg, url, line) {
+      var banner = document.getElementById("runtime-error-banner");
+      var text = document.getElementById("runtime-error-text");
+      if (banner && text) {
+        text.textContent = "Error: " + msg + " (line " + line + ")";
+        banner.classList.remove("hidden");
+      }
+    };
+
+    var currentSeason = "2026";
+    var individualScoringRules = {
+      singlesWin: 20,
+      singlesLoss: 5,
+      doublesWin: 15,
+      doublesLoss: 5,
+      legWon: 2,
+      bonus180: 10
+    };
+
+    var teamsData = [{"name": "Greyfriar", "venue": "The Greyfriar", "address": "1-3 Friar Street, Reading RG1 1DP", "captain": "Rob Mackie", "accent": "from-rose-600 to-amber-500", "note": "2026 Cup Winners", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The+Greyfriar+Reading+RG1+1DP"}, {"name": "Nags Head", "venue": "The Nags Head", "address": "17-19 Russell Street, Reading RG1 7XD", "captain": "Josh Freeman", "accent": "from-emerald-600 to-teal-500", "note": "Reading Town", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Nags+Head+Russell+Street+Reading"}, {"name": "Nags Caravan Club", "venue": "Fox and Hounds", "address": "24-26 Gosbrook Road, Caversham, Reading RG4 8BW", "captain": "Rich Somerville", "accent": "from-amber-500 to-yellow-400", "note": "Caversham (Shared Venue)", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Fox+and+Hounds+Caversham+Reading"}, {"name": "Biscuit Factory", "venue": "Biscuit Factory", "address": "Queens Walk, Reading RG1 7QE", "captain": "Noah Smith", "accent": "from-sky-600 to-indigo-500", "note": "Former Rose & Thistle (moved for Winter 2026)", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Biscuit+Factory+Reading"}, {"name": "Fox", "venue": "Fox and Hounds", "address": "24-26 Gosbrook Road, Caversham, Reading RG4 8BW", "captain": "Steve Hall", "accent": "from-orange-600 to-red-500", "note": "Caversham (Shared Venue)", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Fox+and+Hounds+Caversham+Reading"}, {"name": "Hounds", "venue": "Fox and Hounds", "address": "24-26 Gosbrook Road, Caversham, Reading RG4 8BW", "captain": "Tyler Robb", "accent": "from-purple-600 to-fuchsia-500", "note": "Caversham (Shared Venue)", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Fox+and+Hounds+Caversham+Reading"}, {"name": "Butler", "venue": "The Butler", "address": "89-91 Chatham Street, Reading RG1 7DS", "captain": "Shane Lorriman", "accent": "from-slate-500 to-zinc-400", "note": "2026 Cup Runners-Up", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The+Butler+Chatham+Street+Reading"}, {"name": "Castle Tap", "venue": "The Castle Tap", "address": "109 Castle Street, Reading RG1 7SL", "captain": "Ross Dall", "accent": "from-lime-600 to-emerald-500", "note": "Reading Town", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Castle+Tap+Castle+Street+Reading"}];
+    var players2026 = [{"rank": 1, "name": "Josh Lacunes", "team": "Nags Caravan Club", "pts": 535}, {"rank": 2, "name": "Jonno Smith", "team": "Hounds", "pts": 484}, {"rank": 3, "name": "Ross Dall", "team": "Castle Tap", "pts": 462}, {"rank": 4, "name": "Simon Goswell", "team": "Butler", "pts": 451}, {"rank": 5, "name": "Harry Paxford", "team": "Hounds", "pts": 442}, {"rank": 6, "name": "Jack Johnson", "team": "Castle Tap", "pts": 440}, {"rank": 7, "name": "Ben Gingell", "team": "Castle Tap", "pts": 415}, {"rank": 8, "name": "Marco", "team": "Biscuit Factory", "pts": 403}, {"rank": 9, "name": "Will Gilbert", "team": "Greyfriar", "pts": 393}, {"rank": 10, "name": "Shane Lorriman", "team": "Butler", "pts": 391}, {"rank": 11, "name": "Ian Herbert", "team": "Butler", "pts": 375}, {"rank": 12, "name": "Ryan Davis", "team": "Greyfriar", "pts": 352}, {"rank": 13, "name": "Noah Smith", "team": "Biscuit Factory", "pts": 342}, {"rank": 14, "name": "Kris Whiteley", "team": "Biscuit Factory", "pts": 336}, {"rank": 15, "name": "Wayne Grantham", "team": "Butler", "pts": 333}, {"rank": 16, "name": "Josh Freeman", "team": "Nags Head", "pts": 329}, {"rank": 17, "name": "Dan Brown", "team": "Nags Head", "pts": 320}, {"rank": 18, "name": "Steve 'Moose' Webb", "team": "Nags Head", "pts": 319}, {"rank": 19, "name": "George Hill", "team": "Nags Head", "pts": 317}, {"rank": 20, "name": "Kieron 'Kizza' Townsend", "team": "Nags Caravan Club", "pts": 315}, {"rank": 21, "name": "Toby 'Baby' Driver", "team": "Greyfriar", "pts": 310}, {"rank": 22, "name": "Oli Major", "team": "Greyfriar", "pts": 301}, {"rank": 23, "name": "Sean Burgess", "team": "Fox", "pts": 288}, {"rank": 24, "name": "John Thraves", "team": "Fox", "pts": 282}, {"rank": 25, "name": "Simon Stig", "team": "Hounds", "pts": 275}, {"rank": 26, "name": "Tyler Robb", "team": "Hounds", "pts": 268}, {"rank": 27, "name": "Gary 'Pops' Barnett", "team": "Hounds", "pts": 252}, {"rank": 28, "name": "Matthew Williams", "team": "Butler", "pts": 251}, {"rank": 29, "name": "Rob Mackie", "team": "Greyfriar", "pts": 251}, {"rank": 30, "name": "'Captain' Kevin Booker", "team": "Nags Caravan Club", "pts": 250}, {"rank": 31, "name": "Darren Coiley", "team": "Greyfriar", "pts": 246}, {"rank": 32, "name": "Chris Elliott", "team": "Castle Tap", "pts": 231}, {"rank": 33, "name": "Si Hutchins", "team": "Fox", "pts": 222}, {"rank": 34, "name": "Danny Cook", "team": "Butler", "pts": 216}, {"rank": 35, "name": "Jack 'Jaqueline' Koslicky", "team": "Nags Caravan Club", "pts": 216}, {"rank": 36, "name": "John Steane", "team": "Greyfriar", "pts": 213}, {"rank": 37, "name": "Steve Hall", "team": "Fox", "pts": 205}, {"rank": 38, "name": "Tara Robb", "team": "Biscuit Factory", "pts": 205}, {"rank": 39, "name": "Heather Langdale", "team": "Fox", "pts": 202}, {"rank": 40, "name": "Rich Burgess", "team": "Nags Head", "pts": 200}, {"rank": 41, "name": "Jack Gingell", "team": "Castle Tap", "pts": 198}, {"rank": 42, "name": "Stuart Barnett", "team": "Hounds", "pts": 194}, {"rank": 43, "name": "Bart", "team": "Nags Head", "pts": 189}, {"rank": 44, "name": "Rich 'Freebie' Somerville", "team": "Nags Caravan Club", "pts": 189}, {"rank": 45, "name": "Zac Herbert", "team": "Butler", "pts": 187}, {"rank": 46, "name": "John Hooper", "team": "Castle Tap", "pts": 180}, {"rank": 47, "name": "Rob 'The Ego' Gibbins", "team": "Nags Caravan Club", "pts": 171}, {"rank": 48, "name": "Connor Harris", "team": "Biscuit Factory", "pts": 156}, {"rank": 49, "name": "Hannah Stone", "team": "Biscuit Factory", "pts": 135}, {"rank": 50, "name": "Kian Abery", "team": "Biscuit Factory", "pts": 123}, {"rank": 51, "name": "Alastair Cawdron", "team": "Fox", "pts": 118}, {"rank": 52, "name": "Leggy", "team": "Nags Caravan Club", "pts": 105}, {"rank": 53, "name": "Gary Shaw", "team": "Nags Head", "pts": 77}, {"rank": 54, "name": "John May 'From School'", "team": "Nags Caravan Club", "pts": 76}, {"rank": 55, "name": "Sharon Bradbrook", "team": "Hounds", "pts": 76}, {"rank": 56, "name": "Rob Buchan", "team": "Butler", "pts": 69}, {"rank": 57, "name": "Kieran", "team": "Castle Tap", "pts": 65}, {"rank": 58, "name": "Mawgan Langdale", "team": "Fox", "pts": 61}, {"rank": 59, "name": "Russ Gale", "team": "Fox", "pts": 60}, {"rank": 60, "name": "Nick 'Beadle' Young", "team": "Nags Caravan Club", "pts": 57}, {"rank": 61, "name": "Matty", "team": "Fox", "pts": 55}, {"rank": 62, "name": "Ali Driver", "team": "Greyfriar", "pts": 53}, {"rank": 63, "name": "Graham Bradbrook", "team": "Fox", "pts": 49}, {"rank": 64, "name": "Lee Taylor", "team": "Butler", "pts": 48}, {"rank": 65, "name": "Jack Rowland", "team": "Greyfriar", "pts": 47}, {"rank": 66, "name": "George Roberts", "team": "Nags Head", "pts": 40}, {"rank": 67, "name": "Ken Brown", "team": "Nags Head", "pts": 36}, {"rank": 68, "name": "Gavin Grant", "team": "Nags Caravan Club", "pts": 35}, {"rank": 69, "name": "Ginge", "team": "Nags Head", "pts": 35}, {"rank": 70, "name": "Robert", "team": "Castle Tap", "pts": 33}, {"rank": 71, "name": "Tim Freeman", "team": "Fox", "pts": 33}, {"rank": 72, "name": "Charlotte Freeman", "team": "Biscuit Factory", "pts": 32}, {"rank": 73, "name": "Chris", "team": "Hounds", "pts": 30}, {"rank": 74, "name": "James Allwright", "team": "Castle Tap", "pts": 25}, {"rank": 75, "name": "Jordan", "team": "Fox", "pts": 21}, {"rank": 76, "name": "Fran", "team": "Biscuit Factory", "pts": 15}, {"rank": 77, "name": "Michelle Freeman", "team": "Biscuit Factory", "pts": 12}, {"rank": 78, "name": "Jonathan Lee", "team": "Hounds", "pts": 10}, {"rank": 79, "name": "Nick", "team": "Hounds", "pts": 10}, {"rank": 80, "name": "Raul", "team": "Nags Head", "pts": 10}, {"rank": 81, "name": "Keith Gingell", "team": "Castle Tap", "pts": 8}, {"rank": 82, "name": "James", "team": "Nags Caravan Club", "pts": 7}, {"rank": 83, "name": "Rory Abbey", "team": "Nags Head", "pts": 7}, {"rank": 84, "name": "Alex 'Party' Pittaway", "team": "Greyfriar", "pts": 5}, {"rank": 85, "name": "Jody Oates", "team": "Nags Head", "pts": 5}, {"rank": 86, "name": "Rich Sloman", "team": "Fox", "pts": 2}, {"rank": 87, "name": "Sam", "team": "Nags Head", "pts": 2}];
+    var fixtures2026 = [{"id": "w26-0", "date": "25-Aug", "week": "Week 1", "comp": "League Match", "home": "Biscuit Factory", "homeScore": 4, "awayScore": 5, "away": "Nags Caravan Club"}, {"id": "w26-1", "date": "25-Aug", "week": "Week 1", "comp": "League Match", "home": "Nags Head", "homeScore": 4, "awayScore": 5, "away": "Greyfriar"}, {"id": "w26-2", "date": "25-Aug", "week": "Week 1", "comp": "League Match", "home": "Castle Tap", "homeScore": 6, "awayScore": 3, "away": "Fox"}, {"id": "w26-3", "date": "25-Aug", "week": "Week 1", "comp": "League Match", "home": "Hounds", "homeScore": 2, "awayScore": 7, "away": "Butler"}, {"id": "w26-4", "date": "01-Sep", "week": "Week 2", "comp": "League Match", "home": "Fox", "homeScore": 4, "awayScore": 5, "away": "Nags Head"}, {"id": "w26-5", "date": "01-Sep", "week": "Week 2", "comp": "League Match", "home": "Butler", "homeScore": 6, "awayScore": 3, "away": "Biscuit Factory"}, {"id": "w26-6", "date": "01-Sep", "week": "Week 2", "comp": "League Match", "home": "Greyfriar", "homeScore": 3, "awayScore": 6, "away": "Castle Tap"}, {"id": "w26-7", "date": "01-Sep", "week": "Week 2", "comp": "League Match", "home": "Nags Caravan Club", "homeScore": 5, "awayScore": 4, "away": "Hounds"}, {"id": "w26-8", "date": "08-Sep", "week": "Week 3", "comp": "League Match", "home": "Greyfriar", "homeScore": 4, "awayScore": 5, "away": "Nags Caravan Club"}, {"id": "w26-9", "date": "08-Sep", "week": "Week 3", "comp": "League Match", "home": "Nags Head", "homeScore": 4, "awayScore": 5, "away": "Biscuit Factory"}, {"id": "w26-10", "date": "08-Sep", "week": "Week 3", "comp": "League Match", "home": "Butler", "homeScore": 7, "awayScore": 2, "away": "Fox"}, {"id": "w26-11", "date": "08-Sep", "week": "Week 3", "comp": "League Match", "home": "Hounds", "homeScore": 4, "awayScore": 5, "away": "Castle Tap"}, {"id": "w26-12", "date": "15-Sep", "week": "Week 4", "comp": "League Match", "home": "Fox", "homeScore": 2, "awayScore": 7, "away": "Greyfriar"}, {"id": "w26-13", "date": "15-Sep", "week": "Week 4", "comp": "League Match", "home": "Castle Tap", "homeScore": 4, "awayScore": 5, "away": "Nags Head"}, {"id": "w26-14", "date": "15-Sep", "week": "Week 4", "comp": "League Match", "home": "Nags Caravan Club", "homeScore": 4, "awayScore": 5, "away": "Butler"}, {"id": "w26-15", "date": "15-Sep", "week": "Week 4", "comp": "League Match", "home": "Biscuit Factory", "homeScore": 3, "awayScore": 6, "away": "Hounds"}, {"id": "w26-16", "date": "22-Sep", "week": "Week 5", "comp": "League Match", "home": "Fox", "homeScore": 4, "awayScore": 5, "away": "Nags Caravan Club"}, {"id": "w26-17", "date": "22-Sep", "week": "Week 5", "comp": "League Match", "home": "Castle Tap", "homeScore": 4, "awayScore": 5, "away": "Biscuit Factory"}, {"id": "w26-18", "date": "22-Sep", "week": "Week 5", "comp": "League Match", "home": "Greyfriar", "homeScore": 5, "awayScore": 4, "away": "Butler"}, {"id": "w26-19", "date": "22-Sep", "week": "Week 5", "comp": "League Match", "home": "Nags Head", "homeScore": 3, "awayScore": 6, "away": "Hounds"}, {"id": "w26-20", "date": "29-Sep", "week": "Week 6", "comp": "League Match", "home": "Nags Caravan Club", "homeScore": 4, "awayScore": 5, "away": "Nags Head"}, {"id": "w26-21", "date": "29-Sep", "week": "Week 6", "comp": "League Match", "home": "Greyfriar", "homeScore": 4, "awayScore": 5, "away": "Biscuit Factory"}, {"id": "w26-22", "date": "29-Sep", "week": "Week 6", "comp": "League Match", "home": "Hounds", "homeScore": 8, "awayScore": 1, "away": "Fox"}, {"id": "w26-23", "date": "29-Sep", "week": "Week 6", "comp": "League Match", "home": "Butler", "homeScore": 4, "awayScore": 5, "away": "Castle Tap"}, {"id": "w26-24", "date": "06-Oct", "week": "Week 7", "comp": "League Match", "home": "Castle Tap", "homeScore": 5, "awayScore": 4, "away": "Nags Caravan Club"}, {"id": "w26-25", "date": "06-Oct", "week": "Week 7", "comp": "League Match", "home": "Hounds", "homeScore": 2, "awayScore": 7, "away": "Greyfriar"}, {"id": "w26-26", "date": "06-Oct", "week": "Week 7", "comp": "League Match", "home": "Nags Head", "homeScore": 4, "awayScore": 5, "away": "Butler"}, {"id": "w26-27", "date": "06-Oct", "week": "Week 7", "comp": "League Match", "home": "Biscuit Factory", "homeScore": 3, "awayScore": 6, "away": "Fox"}, {"id": "w26-28", "date": "13-Oct", "week": "Cup R1", "comp": "Cup Match - Round 1", "home": "Greyfriar", "homeScore": 5, "awayScore": 4, "away": "Fox"}, {"id": "w26-29", "date": "13-Oct", "week": "Cup R1", "comp": "Cup Match - Round 1", "home": "Nags Head", "homeScore": 5, "awayScore": 4, "away": "Biscuit Factory"}, {"id": "w26-30", "date": "13-Oct", "week": "Cup R1", "comp": "Cup Match - Round 1", "home": "Nags Caravan Club", "homeScore": 4, "awayScore": 5, "away": "Hounds"}, {"id": "w26-31", "date": "13-Oct", "week": "Cup R1", "comp": "Cup Match - Round 1", "home": "Castle Tap", "homeScore": 4, "awayScore": 5, "away": "Butler"}, {"id": "w26-32", "date": "20-Oct", "week": "Week 8", "comp": "League Match", "home": "Nags Caravan Club", "homeScore": 4, "awayScore": 5, "away": "Biscuit Factory"}, {"id": "w26-33", "date": "20-Oct", "week": "Week 8", "comp": "League Match", "home": "Greyfriar", "homeScore": 8, "awayScore": 1, "away": "Nags Head"}, {"id": "w26-34", "date": "20-Oct", "week": "Week 8", "comp": "League Match", "home": "Fox", "homeScore": 3, "awayScore": 6, "away": "Castle Tap"}, {"id": "w26-35", "date": "20-Oct", "week": "Week 8", "comp": "League Match", "home": "Butler", "homeScore": 5, "awayScore": 4, "away": "Hounds"}, {"id": "w26-36", "date": "27-Oct", "week": "Week 9", "comp": "League Match", "home": "Nags Head", "homeScore": 4, "awayScore": 5, "away": "Fox"}, {"id": "w26-37", "date": "27-Oct", "week": "Week 9", "comp": "League Match", "home": "Biscuit Factory", "homeScore": 4, "awayScore": 5, "away": "Butler"}, {"id": "w26-38", "date": "27-Oct", "week": "Week 9", "comp": "League Match", "home": "Castle Tap", "homeScore": 4, "awayScore": 5, "away": "Greyfriar"}, {"id": "w26-39", "date": "27-Oct", "week": "Week 9", "comp": "League Match", "home": "Hounds", "homeScore": 3, "awayScore": 6, "away": "Nags Caravan Club"}, {"id": "w26-40", "date": "03-Nov", "week": "Week 10", "comp": "League Match", "home": "Nags Caravan Club", "homeScore": 3, "awayScore": 6, "away": "Greyfriar"}, {"id": "w26-41", "date": "03-Nov", "week": "Week 10", "comp": "League Match", "home": "Biscuit Factory", "homeScore": 2, "awayScore": 7, "away": "Nags Head"}, {"id": "w26-42", "date": "03-Nov", "week": "Week 10", "comp": "League Match", "home": "Fox", "homeScore": 2, "awayScore": 7, "away": "Butler"}, {"id": "w26-43", "date": "03-Nov", "week": "Week 10", "comp": "League Match", "home": "Castle Tap", "homeScore": 3, "awayScore": 6, "away": "Hounds"}, {"id": "w26-44", "date": "10-Nov", "week": "Week 11", "comp": "League Match", "home": "Greyfriar", "homeScore": 7, "awayScore": 2, "away": "Fox"}, {"id": "w26-45", "date": "10-Nov", "week": "Week 11", "comp": "League Match", "home": "Nags Head", "homeScore": 7, "awayScore": 2, "away": "Castle Tap"}, {"id": "w26-46", "date": "10-Nov", "week": "Week 11", "comp": "League Match", "home": "Butler", "homeScore": 4, "awayScore": 5, "away": "Nags Caravan Club"}, {"id": "w26-47", "date": "10-Nov", "week": "Week 11", "comp": "League Match", "home": "Hounds", "homeScore": 6, "awayScore": 3, "away": "Biscuit Factory"}, {"id": "w26-48", "date": "17-Nov", "week": "Week 12", "comp": "League Match", "home": "Nags Caravan Club", "homeScore": 5, "awayScore": 4, "away": "Fox"}, {"id": "w26-49", "date": "17-Nov", "week": "Week 12", "comp": "League Match", "home": "Biscuit Factory", "homeScore": 4, "awayScore": 5, "away": "Castle Tap"}, {"id": "w26-50", "date": "17-Nov", "week": "Week 12", "comp": "League Match", "home": "Butler", "homeScore": 4, "awayScore": 5, "away": "Greyfriar"}, {"id": "w26-51", "date": "17-Nov", "week": "Week 12", "comp": "League Match", "home": "Hounds", "homeScore": 5, "awayScore": 4, "away": "Nags Head"}, {"id": "w26-52", "date": "24-Nov", "week": "Cup SF", "comp": "Cup Match - Semi Finals", "home": "Greyfriar", "homeScore": 8, "awayScore": 1, "away": "Nags Head"}, {"id": "w26-53", "date": "24-Nov", "week": "Cup SF", "comp": "Cup Match - Semi Finals", "home": "Hounds", "homeScore": 3, "awayScore": 6, "away": "Butler"}, {"id": "w26-54", "date": "01-Dec", "week": "Week 13", "comp": "League Match", "home": "Nags Head", "homeScore": 4, "awayScore": 5, "away": "Nags Caravan Club"}, {"id": "w26-55", "date": "01-Dec", "week": "Week 13", "comp": "League Match", "home": "Biscuit Factory", "homeScore": 3, "awayScore": 6, "away": "Greyfriar"}, {"id": "w26-56", "date": "01-Dec", "week": "Week 13", "comp": "League Match", "home": "Fox", "homeScore": 3, "awayScore": 6, "away": "Hounds"}, {"id": "w26-57", "date": "01-Dec", "week": "Week 13", "comp": "League Match", "home": "Castle Tap", "homeScore": 5, "awayScore": 4, "away": "Butler"}, {"id": "w26-58", "date": "08-Dec", "week": "Week 14", "comp": "League Match", "home": "Nags Caravan Club", "homeScore": 4, "awayScore": 5, "away": "Castle Tap"}, {"id": "w26-59", "date": "08-Dec", "week": "Week 14", "comp": "League Match", "home": "Greyfriar", "homeScore": 5, "awayScore": 4, "away": "Hounds"}, {"id": "w26-60", "date": "08-Dec", "week": "Week 14", "comp": "League Match", "home": "Butler", "homeScore": 5, "awayScore": 4, "away": "Nags Head"}, {"id": "w26-61", "date": "08-Dec", "week": "Week 14", "comp": "League Match", "home": "Fox", "homeScore": 2, "awayScore": 7, "away": "Biscuit Factory"}, {"id": "w26-62", "date": "15-Dec", "week": "Cup Final", "comp": "Cup Match - Finals", "home": "Greyfriar", "homeScore": 6, "awayScore": 2, "away": "Butler"}];
+
+    var fixtures2027Demo = [
+      {
+        id: "s27-1", date: "Demo W1", week: "Week 1", comp: "League Match",
+        home: "Greyfriar", homeScore: 6, awayScore: 3, away: "Castle Tap",
+        scorecard: {
+          singles: [
+            { homePlayer: "Will Gilbert", homeLegs: 3, awayLegs: 1, awayPlayer: "Ross Dall" },
+            { homePlayer: "Ryan Davis", homeLegs: 3, awayLegs: 2, awayPlayer: "Jack Johnson" },
+            { homePlayer: "Rob Mackie", homeLegs: 2, awayLegs: 3, awayPlayer: "Ben Gingell" },
+            { homePlayer: "Toby 'Baby' Driver", homeLegs: 3, awayLegs: 0, awayPlayer: "Chris Elliott" },
+            { homePlayer: "Oli Major", homeLegs: 3, awayLegs: 2, awayPlayer: "Jack Gingell" },
+            { homePlayer: "Darren Coiley", homeLegs: 1, awayLegs: 3, awayPlayer: "John Hooper" }
+          ],
+          doubles: [
+            { homePair: "Will Gilbert & Ryan Davis", homeLegs: 2, awayLegs: 1, awayPair: "Ross Dall & Jack Johnson" },
+            { homePair: "Rob Mackie & Oli Major", homeLegs: 2, awayLegs: 0, awayPair: "Ben Gingell & Chris Elliott" },
+            { homePair: "Toby Driver & John Steane", homeLegs: 1, awayLegs: 2, awayPair: "Jack Gingell & John Hooper" }
+          ]
+        }
+      },
+      {
+        id: "s27-2", date: "Demo W1", week: "Week 1", comp: "League Match",
+        home: "Hounds", homeScore: 5, awayScore: 4, away: "Butler",
+        scorecard: {
+          singles: [
+            { homePlayer: "Jonno Smith", homeLegs: 3, awayLegs: 1, awayPlayer: "Simon Goswell" },
+            { homePlayer: "Harry Paxford", homeLegs: 2, awayLegs: 3, awayPlayer: "Shane Lorriman" },
+            { homePlayer: "Tyler Robb", homeLegs: 3, awayLegs: 2, awayPlayer: "Ian Herbert" },
+            { homePlayer: "Simon Stig", homeLegs: 1, awayLegs: 3, awayPlayer: "Wayne Grantham" },
+            { homePlayer: "Gary 'Pops' Barnett", homeLegs: 3, awayLegs: 1, awayPlayer: "Matthew Williams" },
+            { homePlayer: "Stuart Barnett", homeLegs: 2, awayLegs: 3, awayPlayer: "Danny Cook" }
+          ],
+          doubles: [
+            { homePair: "Jonno Smith & Harry Paxford", homeLegs: 2, awayLegs: 1, awayPair: "Simon Goswell & Shane Lorriman" },
+            { homePair: "Tyler Robb & Simon Stig", homeLegs: 2, awayLegs: 0, awayPair: "Ian Herbert & Wayne Grantham" },
+            { homePair: "Gary Barnett & Stuart Barnett", homeLegs: 1, awayLegs: 2, awayPair: "Matthew Williams & Danny Cook" }
+          ]
+        }
+      }
+    ];
+
+    var historyData = [
+      {
+        season: "Winter 2026",
+        leagueWinner: "Auto-calculated from 14 weeks",
+        cupWinner: "Greyfriar",
+        cupScore: "Beat Butler 6-2 in Final",
+        individualWinner: "Josh Lacunes (535 pts)",
+        top8Winner: "TBC"
+      }
+    ];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getLeaguePoints(scoreFor, scoreAgainst) {
+      if (scoreFor > scoreAgainst) {
+        if (scoreFor === 9 && scoreAgainst === 0) return 4;
+        if ((scoreFor === 8 && scoreAgainst === 1) || (scoreFor === 7 && scoreAgainst === 2)) return 3;
+        return 2;
+      }
+      if (scoreFor === 5 && scoreAgainst === 4) return 1;
+      return 0;
+    }
+
+    function computeLeagueTable(fixtures) {
+      var map = {};
+      teamsData.forEach(function (t) {
+        map[t.name] = { team: t.name, p: 0, w: 0, l: 0, lf: 0, la: 0, ld: 0, pts: 0, form: [] };
+      });
+
+      fixtures.forEach(function (f) {
+        if (f.comp !== "League Match") return;
+        var h = map[f.home];
+        var a = map[f.away];
+        if (!h || !a) return;
+
+        h.p += 1; a.p += 1;
+        h.lf += f.homeScore; h.la += f.awayScore;
+        a.lf += f.awayScore; a.la += f.homeScore;
+        h.ld = h.lf - h.la;
+        a.ld = a.lf - a.la;
+
+        var hPts = getLeaguePoints(f.homeScore, f.awayScore);
+        var aPts = getLeaguePoints(f.awayScore, f.homeScore);
+        h.pts += hPts;
+        a.pts += aPts;
+
+        if (f.homeScore > f.awayScore) {
+          h.w += 1; a.l += 1;
+          h.form.push("W"); a.form.push("L");
+        } else {
+          a.w += 1; h.l += 1;
+          a.form.push("W"); h.form.push("L");
+        }
+      });
+
+      return Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) {
+        if (b.pts !== a.pts) return b.pts - a.pts;
+        if (b.ld !== a.ld) return b.ld - a.ld;
+        if (b.lf !== a.lf) return b.lf - a.lf;
+        return a.team.localeCompare(b.team);
+      });
+    }
+
+    function compute2027DemoPlayers() {
+      var scores = {};
+      function addPts(name, team, pts) {
+        if (!scores[name]) scores[name] = { name: name, team: team, pts: 0 };
+        scores[name].pts += pts;
+      }
+
+      fixtures2027Demo.forEach(function (m) {
+        if (!m.scorecard) return;
+        m.scorecard.singles.forEach(function (s) {
+          var hWin = s.homeLegs > s.awayLegs;
+          addPts(s.homePlayer, m.home, (hWin ? individualScoringRules.singlesWin : individualScoringRules.singlesLoss) + s.homeLegs * individualScoringRules.legWon);
+          addPts(s.awayPlayer, m.away, (!hWin ? individualScoringRules.singlesWin : individualScoringRules.singlesLoss) + s.awayLegs * individualScoringRules.legWon);
+        });
+        m.scorecard.doubles.forEach(function (d) {
+          var hWin = d.homeLegs > d.awayLegs;
+          d.homePair.split("&").forEach(function (p) {
+            addPts(p.trim(), m.home, (hWin ? individualScoringRules.doublesWin : individualScoringRules.doublesLoss) + d.homeLegs * individualScoringRules.legWon);
+          });
+          d.awayPair.split("&").forEach(function (p) {
+            addPts(p.trim(), m.away, (!hWin ? individualScoringRules.doublesWin : individualScoringRules.doublesLoss) + d.awayLegs * individualScoringRules.legWon);
+          });
+        });
+      });
+
+      return Object.keys(scores).map(function (k) { return scores[k]; }).sort(function (a, b) {
+        return b.pts - a.pts;
+      }).map(function (p, idx) {
+        return { rank: idx + 1, name: p.name, team: p.team, pts: p.pts };
+      });
+    }
+
+    function renderLeagueTable() {
+      var fixtures = currentSeason === "2026" ? fixtures2026 : fixtures2027Demo;
+      var table = computeLeagueTable(fixtures);
+      var sub = document.getElementById("league-subtitle");
+      if (sub) {
+        sub.textContent = currentSeason === "2026"
+          ? "Winter 2026 (Archive) &bull; Auto-calculated from 14 League Match weeks."
+          : "Spring 2027 (Demo) &bull; Auto-calculated from live match scorecards.";
+      }
+      var tbody = document.getElementById("league-table-body");
+      tbody.innerHTML = table.map(function (row, i) {
+        var pos = i + 1;
+        var badge = pos === 1
+          ? "bg-rdu-gold text-rdu-bg"
+          : (pos <= 3 ? "bg-rdu-emerald/20 text-rdu-emerald" : "bg-rdu-surface text-slate-400");
+        var formHtml = row.form.slice(-5).map(function (r) {
+          var cls = r === "W" ? "bg-rdu-emerald/20 text-rdu-emerald border-rdu-emerald/40" : "bg-rdu-crimson/20 text-red-300 border-rdu-crimson/40";
+          return "<span class=\"inline-flex items-center justify-center w-5 h-5 rounded text-[10px] font-black border " + cls + "\">" + r + "</span>";
+        }).join("");
+
+        return (
+          "<tr class=\"border-b border-rdu-border/60 hover:bg-rdu-surface/50\">" +
+            "<td class=\"py-3 px-4\"><span class=\"inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-black " + badge + "\">" + pos + "</span></td>" +
+            "<td class=\"py-3 px-4 font-bold text-white\">" + escapeHtml(row.team) + "</td>" +
+            "<td class=\"py-3 px-3 text-center text-slate-300\">" + row.p + "</td>" +
+            "<td class=\"py-3 px-3 text-center text-rdu-emerald font-semibold\">" + row.w + "</td>" +
+            "<td class=\"py-3 px-3 text-center text-slate-400\">" + row.l + "</td>" +
+            "<td class=\"py-3 px-3 text-center text-slate-300\">" + row.lf + "</td>" +
+            "<td class=\"py-3 px-3 text-center text-slate-400\">" + row.la + "</td>" +
+            "<td class=\"py-3 px-3 text-center font-semibold " + (row.ld >= 0 ? "text-slate-200" : "text-red-300") + "\">" + (row.ld > 0 ? "+" + row.ld : row.ld) + "</td>" +
+            "<td class=\"py-3 px-4 text-right font-black text-rdu-gold text-base\">" + row.pts + "</td>" +
+            "<td class=\"py-3 px-4 text-right\"><div class=\"inline-flex gap-1\">" + formHtml + "</div></td>" +
+          "</tr>"
+        );
+      }).join("");
+    }
+
+    function populateFixtureFilters() {
+      var fixtures = currentSeason === "2026" ? fixtures2026 : fixtures2027Demo;
+      var weekSel = document.getElementById("fixture-week-filter");
+      var teamSel = document.getElementById("fixture-team-filter");
+      var prevWeek = weekSel.value || "ALL";
+      var prevTeam = teamSel.value || "ALL";
+
+      var weeks = [];
+      fixtures.forEach(function (f) {
+        if (weeks.indexOf(f.week) === -1) weeks.push(f.week);
+      });
+
+      weekSel.innerHTML = "<option value=\"ALL\">All Weeks</option>" + weeks.map(function (w) {
+        return "<option value=\"" + escapeHtml(w) + "\">" + escapeHtml(w) + "</option>";
+      }).join("");
+      weekSel.value = weeks.indexOf(prevWeek) !== -1 ? prevWeek : "ALL";
+
+      teamSel.innerHTML = "<option value=\"ALL\">All Teams</option>" + teamsData.map(function (t) {
+        return "<option value=\"" + escapeHtml(t.name) + "\">" + escapeHtml(t.name) + "</option>";
+      }).join("");
+      teamSel.value = prevTeam;
+    }
+
+    function renderFixtures() {
+      var fixtures = currentSeason === "2026" ? fixtures2026 : fixtures2027Demo;
+      var weekVal = document.getElementById("fixture-week-filter").value;
+      var teamVal = document.getElementById("fixture-team-filter").value;
+      var compVal = document.getElementById("fixture-comp-filter").value;
+
+      var filtered = fixtures.filter(function (f) {
+        if (weekVal !== "ALL" && f.week !== weekVal) return false;
+        if (teamVal !== "ALL" && f.home !== teamVal && f.away !== teamVal) return false;
+        if (compVal === "League" && f.comp !== "League Match") return false;
+        if (compVal === "Cup" && f.comp.indexOf("Cup") === -1) return false;
+        if (compVal === "Top8" && f.comp.indexOf("Top 8") === -1) return false;
+        return true;
+      });
+
+      var grid = document.getElementById("fixtures-grid");
+      if (!filtered.length) {
+        grid.innerHTML = "<div class=\"col-span-full bg-rdu-card border border-rdu-border rounded-2xl p-8 text-center text-slate-400\">No matches match those filters.</div>";
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function (f) {
+        var isLeague = f.comp === "League Match";
+        var hPts = isLeague ? getLeaguePoints(f.homeScore, f.awayScore) : null;
+        var aPts = isLeague ? getLeaguePoints(f.awayScore, f.homeScore) : null;
+        var compBadge = isLeague
+          ? "bg-slate-800 text-slate-300 border-slate-700"
+          : "bg-rdu-gold/15 text-rdu-gold border-rdu-gold/40";
+
+        return (
+          "<button type=\"button\" data-match=\"" + escapeHtml(f.id) + "\" class=\"fixture-card text-left bg-rdu-card border border-rdu-border rounded-2xl p-4 hover:border-rdu-gold/60 transition\">" +
+            "<div class=\"flex items-center justify-between gap-2 text-xs mb-3\">" +
+              "<span class=\"font-bold text-slate-400\">" + escapeHtml(f.date) + " &bull; " + escapeHtml(f.week) + "</span>" +
+              "<span class=\"px-2 py-0.5 rounded-full border text-[11px] font-bold " + compBadge + "\">" + escapeHtml(f.comp) + "</span>" +
+            "</div>" +
+            "<div class=\"grid grid-cols-[1fr_auto_1fr] items-center gap-3\">" +
+              "<div>" +
+                "<div class=\"font-bold " + (f.homeScore > f.awayScore ? "text-white" : "text-slate-300") + "\">" + escapeHtml(f.home) + "</div>" +
+                (isLeague ? "<div class=\"text-[11px] text-rdu-emerald font-semibold mt-0.5\">+" + hPts + " pts</div>" : "") +
+              "</div>" +
+              "<div class=\"px-3 py-1 rounded-xl bg-rdu-surface border border-rdu-border font-black text-base text-rdu-gold whitespace-nowrap\">" + f.homeScore + " &ndash; " + f.awayScore + "</div>" +
+              "<div class=\"text-right\">" +
+                "<div class=\"font-bold " + (f.awayScore > f.homeScore ? "text-white" : "text-slate-300") + "\">" + escapeHtml(f.away) + "</div>" +
+                (isLeague ? "<div class=\"text-[11px] text-rdu-emerald font-semibold mt-0.5\">+" + aPts + " pts</div>" : "") +
+              "</div>" +
+            "</div>" +
+          "</button>"
+        );
+      }).join("");
+
+      grid.querySelectorAll(".fixture-card").forEach(function (card) {
+        card.addEventListener("click", function () {
+          openScorecardModal(card.getAttribute("data-match"));
+        });
+      });
+    }
+
+    function renderLeaderboard() {
+      var players = currentSeason === "2026" ? players2026 : compute2027DemoPlayers();
+      var sub = document.getElementById("leaderboard-subtitle");
+      if (sub) {
+        sub.textContent = currentSeason === "2026"
+          ? "As of 08/12/26 &bull; Top 8 qualify for the Winter 2026 Top 8 Battle."
+          : "Spring 2027 (Demo) &bull; Calculated from 6 singles & 3 doubles scorecards.";
+      }
+
+      var top8 = players.slice(0, 8);
+      document.getElementById("top8-pills").innerHTML = top8.map(function (p, i) {
+        return "<span class=\"px-3 py-1 rounded-full bg-rdu-surface border border-rdu-gold/40 text-xs font-bold text-white\">#" + (i + 1) + " " + escapeHtml(p.name) + " <span class=\"text-rdu-gold\">(" + p.pts + ")</span></span>";
+      }).join("");
+
+      var teamSel = document.getElementById("player-team-filter");
+      var prevTeam = teamSel.value || "ALL";
+      teamSel.innerHTML = "<option value=\"ALL\">All Teams</option>" + teamsData.map(function (t) {
+        return "<option value=\"" + escapeHtml(t.name) + "\">" + escapeHtml(t.name) + "</option>";
+      }).join("");
+      teamSel.value = prevTeam;
+
+      var query = (document.getElementById("player-search").value || "").trim().toLowerCase();
+      var filtered = players.filter(function (p) {
+        if (prevTeam !== "ALL" && p.team !== prevTeam) return false;
+        if (query && p.name.toLowerCase().indexOf(query) === -1 && p.team.toLowerCase().indexOf(query) === -1) return false;
+        return true;
+      });
+
+      var tbody = document.getElementById("leaderboard-body");
+      tbody.innerHTML = filtered.map(function (p) {
+        var isTop8 = p.rank <= 8;
+        var cutoffClass = p.rank === 8 ? "border-b-2 border-rdu-gold" : "border-b border-rdu-border/50";
+        return (
+          "<tr class=\"" + cutoffClass + " hover:bg-rdu-surface/50\">" +
+            "<td class=\"py-2.5 px-4 font-bold " + (isTop8 ? "text-rdu-gold" : "text-slate-400") + "\">#" + p.rank + "</td>" +
+            "<td class=\"py-2.5 px-4 font-semibold text-white\">" + escapeHtml(p.name) + (isTop8 ? " <span class=\"ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-rdu-gold/15 text-rdu-gold font-bold\">TOP 8</span>" : "") + "</td>" +
+            "<td class=\"py-2.5 px-4 text-slate-300\">" + escapeHtml(p.team) + "</td>" +
+            "<td class=\"py-2.5 px-4 text-right font-black text-rdu-gold\">" + p.pts + "</td>" +
+          "</tr>"
+        );
+      }).join("");
+    }
+
+    function renderTeams() {
+      var grid = document.getElementById("teams-grid");
+      grid.innerHTML = teamsData.map(function (t) {
+        var squadCount = players2026.filter(function (p) { return p.team === t.name; }).length;
+        return (
+          "<button type=\"button\" data-team=\"" + escapeHtml(t.name) + "\" class=\"team-card text-left bg-rdu-card border border-rdu-border rounded-2xl overflow-hidden hover:border-rdu-gold/60 hover:-translate-y-0.5 transition group flex flex-col\">" +
+            "<div class=\"h-2 w-full bg-gradient-to-r " + t.accent + "\"></div>" +
+            "<div class=\"p-5 flex-1 flex flex-col\">" +
+              "<div class=\"flex items-start justify-between gap-2\">" +
+                "<h3 class=\"text-lg font-black text-white group-hover:text-rdu-gold transition\">" + escapeHtml(t.name) + "</h3>" +
+                "<span class=\"shrink-0 px-2 py-0.5 rounded-full bg-rdu-surface border border-rdu-border text-[10px] font-bold text-slate-300\">" + squadCount + " players</span>" +
+              "</div>" +
+              "<div class=\"mt-3 text-sm font-semibold text-slate-200\">" + escapeHtml(t.venue) + "</div>" +
+              "<div class=\"text-xs text-slate-400 mt-0.5\">" + escapeHtml(t.address) + "</div>" +
+              "<div class=\"text-xs font-bold text-rdu-gold mt-2 flex-1\">Captain: " + escapeHtml(t.captain) + "</div>" +
+              "<div class=\"mt-4 pt-3 border-t border-rdu-border/60 flex items-center justify-between text-xs\">" +
+                "<span class=\"text-rdu-emerald font-bold\">View Squad &rarr;</span>" +
+                "<span class=\"text-slate-500 text-right\">" + escapeHtml(t.note) + "</span>" +
+              "</div>" +
+            "</div>" +
+          "</button>"
+        );
+      }).join("");
+
+      grid.querySelectorAll(".team-card").forEach(function (card) {
+        card.addEventListener("click", function () {
+          openTeamModal(card.getAttribute("data-team"));
+        });
+      });
+    }
+
+    function openTeamModal(teamName) {
+      var team = teamsData.find(function (t) { return t.name === teamName; });
+      if (!team) return;
+
+      var squad = players2026
+        .filter(function (p) { return p.team === teamName; })
+        .sort(function (a, b) { return b.pts - a.pts; });
+
+      var rows = squad.map(function (p) {
+        return (
+          "<tr class=\"border-b border-rdu-border/50 last:border-0\">" +
+            "<td class=\"py-2 pr-3 text-slate-400 font-semibold\">#" + p.rank + "</td>" +
+            "<td class=\"py-2 pr-3 font-semibold text-white\">" + escapeHtml(p.name) + "</td>" +
+            "<td class=\"py-2 text-right font-black text-rdu-gold\">" + p.pts + "</td>" +
+          "</tr>"
+        );
+      }).join("");
+
+      var body = document.getElementById("team-modal-body");
+      body.innerHTML =
+        "<div class=\"h-2 w-full bg-gradient-to-r " + team.accent + "\"></div>" +
+        "<div class=\"p-5 sm:p-6\">" +
+          "<div class=\"flex items-start justify-between gap-4\">" +
+            "<div>" +
+              "<h2 class=\"text-2xl font-black text-white\">" + escapeHtml(team.name) + "</h2>" +
+              "<p class=\"text-sm font-semibold text-slate-200 mt-1\">" + escapeHtml(team.venue) + "</p>" +
+              "<p class=\"text-xs text-slate-400 mt-0.5\">" + escapeHtml(team.address) + "</p>" +
+              "<p class=\"text-xs font-bold text-rdu-gold mt-2\">Captain: " + escapeHtml(team.captain) + "</p>" +
+            "</div>" +
+            "<button type=\"button\" data-close=\"team-modal\" class=\"px-3 py-1.5 rounded-lg bg-rdu-surface border border-rdu-border text-xs font-bold text-slate-300 hover:text-white\">Close</button>" +
+          "</div>" +
+          "<div class=\"mt-4\">" +
+            "<a href=\"" + escapeHtml(team.mapsUrl) + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rdu-emerald/15 border border-rdu-emerald/40 text-rdu-emerald text-xs font-bold hover:bg-rdu-emerald/25 transition\">Open in Google Maps &rarr;</a>" +
+          "</div>" +
+          "<div class=\"mt-5\">" +
+            "<h3 class=\"text-xs uppercase tracking-wider text-slate-400 font-bold mb-2\">Winter 2026 Squad (" + squad.length + " Players)</h3>" +
+            "<div class=\"max-h-72 overflow-y-auto bg-rdu-surface/60 border border-rdu-border rounded-xl px-4 py-2\">" +
+              "<table class=\"w-full text-sm\">" +
+                "<thead><tr class=\"border-b border-rdu-border text-[11px] uppercase text-slate-500\"><th class=\"py-2 text-left\">Rank</th><th class=\"py-2 text-left\">Player</th><th class=\"py-2 text-right\">Pts</th></tr></thead>" +
+                "<tbody>" + rows + "</tbody>" +
+              "</table>" +
+            "</div>" +
+          "</div>" +
+        "</div>";
+
+      document.getElementById("team-modal").classList.remove("hidden");
+    }
+
+    function openScorecardModal(matchId) {
+      var list = currentSeason === "2026" ? fixtures2026 : fixtures2027Demo;
+      var m = list.find(function (x) { return x.id === matchId; });
+      if (!m) return;
+
+      var body = document.getElementById("scorecard-modal-body");
+      var content = "";
+
+      if (currentSeason === "2026" || !m.scorecard) {
+        content =
+          "<div class=\"p-6 bg-rdu-surface/60 border border-rdu-border rounded-xl text-center\">" +
+            "<p class=\"text-sm text-slate-300 font-semibold\">Archive Match Result</p>" +
+            "<p class=\"text-xs text-slate-400 mt-1\">Detailed 6 singles &amp; 3 doubles leg scorecards are enabled for Spring 2027 onwards.</p>" +
+          "</div>";
+      } else {
+        var sRows = m.scorecard.singles.map(function (s, idx) {
+          return (
+            "<tr class=\"border-b border-rdu-border/50 last:border-0 text-sm\">" +
+              "<td class=\"py-2 pr-2 text-slate-500 font-bold\">S" + (idx + 1) + "</td>" +
+              "<td class=\"py-2 pr-2 " + (s.homeLegs > s.awayLegs ? "text-white font-bold" : "text-slate-300") + "\">" + escapeHtml(s.homePlayer) + "</td>" +
+              "<td class=\"py-2 px-2 text-center font-black text-rdu-gold whitespace-nowrap\">" + s.homeLegs + " &ndash; " + s.awayLegs + "</td>" +
+              "<td class=\"py-2 pl-2 text-right " + (s.awayLegs > s.homeLegs ? "text-white font-bold" : "text-slate-300") + "\">" + escapeHtml(s.awayPlayer) + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+
+        var dRows = m.scorecard.doubles.map(function (d, idx) {
+          return (
+            "<tr class=\"border-b border-rdu-border/50 last:border-0 text-sm\">" +
+              "<td class=\"py-2 pr-2 text-slate-500 font-bold\">D" + (idx + 1) + "</td>" +
+              "<td class=\"py-2 pr-2 " + (d.homeLegs > d.awayLegs ? "text-white font-bold" : "text-slate-300") + "\">" + escapeHtml(d.homePair) + "</td>" +
+              "<td class=\"py-2 px-2 text-center font-black text-rdu-gold whitespace-nowrap\">" + d.homeLegs + " &ndash; " + d.awayLegs + "</td>" +
+              "<td class=\"py-2 pl-2 text-right " + (d.awayLegs > d.homeLegs ? "text-white font-bold" : "text-slate-300") + "\">" + escapeHtml(d.awayPair) + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+
+        content =
+          "<div class=\"space-y-4\">" +
+            "<div>" +
+              "<h4 class=\"text-xs uppercase tracking-wider text-slate-400 font-bold mb-2\">Singles (6 Matches)</h4>" +
+              "<div class=\"bg-rdu-surface/60 border border-rdu-border rounded-xl px-4 py-1 overflow-x-auto\">" +
+                "<table class=\"w-full\"><tbody>" + sRows + "</tbody></table>" +
+              "</div>" +
+            "</div>" +
+            "<div>" +
+              "<h4 class=\"text-xs uppercase tracking-wider text-slate-400 font-bold mb-2\">Doubles (3 Matches)</h4>" +
+              "<div class=\"bg-rdu-surface/60 border border-rdu-border rounded-xl px-4 py-1 overflow-x-auto\">" +
+                "<table class=\"w-full\"><tbody>" + dRows + "</tbody></table>" +
+              "</div>" +
+            "</div>" +
+          "</div>";
+      }
+
+      body.innerHTML =
+        "<div class=\"p-5 sm:p-6\">" +
+          "<div class=\"flex items-start justify-between gap-4\">" +
+            "<div>" +
+              "<span class=\"text-[11px] uppercase tracking-wider font-bold text-rdu-gold\">" + escapeHtml(m.comp) + " &bull; " + escapeHtml(m.date) + "</span>" +
+              "<h2 class=\"text-xl sm:text-2xl font-black text-white mt-1\">" + escapeHtml(m.home) + " <span class=\"text-rdu-gold mx-1\">" + m.homeScore + "&ndash;" + m.awayScore + "</span> " + escapeHtml(m.away) + "</h2>" +
+            "</div>" +
+            "<button type=\"button\" data-close=\"scorecard-modal\" class=\"px-3 py-1.5 rounded-lg bg-rdu-surface border border-rdu-border text-xs font-bold text-slate-300 hover:text-white\">Close</button>" +
+          "</div>" +
+          "<div class=\"mt-5\">" + content + "</div>" +
+        "</div>";
+
+      document.getElementById("scorecard-modal").classList.remove("hidden");
+    }
+
+    function renderHistory() {
+      var list = document.getElementById("history-list");
+      list.innerHTML = historyData.map(function (h) {
+        return (
+          "<div class=\"bg-rdu-card border border-rdu-border rounded-2xl p-5 sm:p-6\">" +
+            "<div class=\"flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-rdu-border\">" +
+              "<h3 class=\"text-xl font-black text-white\">" + escapeHtml(h.season) + "</h3>" +
+              "<span class=\"px-2.5 py-1 rounded-full bg-rdu-gold/15 border border-rdu-gold/40 text-rdu-gold text-xs font-bold\">Roll of Honour</span>" +
+            "</div>" +
+            "<div class=\"grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4\">" +
+              "<div class=\"bg-rdu-surface/60 border border-rdu-border rounded-xl p-4\">" +
+                "<div class=\"text-[11px] uppercase tracking-wider text-slate-400 font-bold\">League Winner</div>" +
+                "<div class=\"text-base font-black text-white mt-1\">" + escapeHtml(h.leagueWinner) + "</div>" +
+              "</div>" +
+              "<div class=\"bg-rdu-surface/60 border border-rdu-border rounded-xl p-4\">" +
+                "<div class=\"text-[11px] uppercase tracking-wider text-slate-400 font-bold\">Cup Winner</div>" +
+                "<div class=\"text-base font-black text-rdu-emerald mt-1\">" + escapeHtml(h.cupWinner) + "</div>" +
+                "<div class=\"text-xs text-slate-400 mt-0.5\">" + escapeHtml(h.cupScore) + "</div>" +
+              "</div>" +
+              "<div class=\"bg-rdu-surface/60 border border-rdu-border rounded-xl p-4\">" +
+                "<div class=\"text-[11px] uppercase tracking-wider text-slate-400 font-bold\">Individual Winner</div>" +
+                "<div class=\"text-base font-black text-rdu-gold mt-1\">" + escapeHtml(h.individualWinner) + "</div>" +
+              "</div>" +
+              "<div class=\"bg-rdu-surface/60 border border-rdu-border rounded-xl p-4\">" +
+                "<div class=\"text-[11px] uppercase tracking-wider text-slate-400 font-bold\">Top 8 Battle</div>" +
+                "<div class=\"text-base font-black text-white mt-1\">" + escapeHtml(h.top8Winner) + "</div>" +
+              "</div>" +
+            "</div>" +
+          "</div>"
+        );
+      }).join("");
+    }
+
+    function renderAll() {
+      renderLeagueTable();
+      populateFixtureFilters();
+      renderFixtures();
+      renderLeaderboard();
+      renderTeams();
+      renderHistory();
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-panel").forEach(function (panel) {
+        panel.classList.add("hidden");
+      });
+      var target = document.getElementById("tab-" + tabId);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        var active = btn.getAttribute("data-tab") === tabId;
+        btn.classList.toggle("bg-rdu-crimson", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("shadow-md", active);
+        btn.classList.toggle("text-slate-300", !active);
+        btn.classList.toggle("hover:text-white", !active);
+        btn.classList.toggle("hover:bg-rdu-card", !active);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      var seasonSelect = document.getElementById("season-select");
+      if (seasonSelect) {
+        seasonSelect.value = currentSeason;
+        seasonSelect.addEventListener("change", function () {
+          currentSeason = seasonSelect.value;
+          var label = document.getElementById("season-status");
+          if (label) {
+            label.textContent = currentSeason === "2026"
+              ? "Winter 2026 Archive"
+              : "Spring 2027 Live Demo";
+          }
+          renderAll();
+        });
+      }
+
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      ["fixture-week-filter", "fixture-team-filter", "fixture-comp-filter"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener("change", renderFixtures);
+      });
+
+      var searchEl = document.getElementById("player-search");
+      if (searchEl) searchEl.addEventListener("input", renderLeaderboard);
+
+      var teamFilterEl = document.getElementById("player-team-filter");
+      if (teamFilterEl) teamFilterEl.addEventListener("change", renderLeaderboard);
+
+      document.addEventListener("click", function (e) {
+        var closeBtn = e.target.closest("[data-close]");
+        if (closeBtn) {
+          var modalId = closeBtn.getAttribute("data-close");
+          var modal = document.getElementById(modalId);
+          if (modal) modal.classList.add("hidden");
+        }
+        if (e.target.id === "team-modal" || e.target.id === "scorecard-modal") {
+          e.target.classList.add("hidden");
+        }
+      });
+
+      renderAll();
+      switchTab("league");
+    });
+  </script>
+</body>
+</html>
