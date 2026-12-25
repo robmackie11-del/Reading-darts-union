@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reading Darts Union (RDU) — 2026 Season</title>
+  <title>Reading Darts Union (RDU) — Winter 2026 &amp; Spring 2027</title>
   <!-- Load Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Configure Tailwind theme tokens -->
@@ -90,8 +90,8 @@
             <div class="text-base sm:text-lg font-black tracking-tight text-white leading-none">
               READING <span class="text-rdu-gold">DARTS</span> UNION
             </div>
-            <div class="text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-slate-400 mt-1">
-              2026 Season &bull; Reading, Berkshire
+            <div id="header-subtitle" class="text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-slate-400 mt-1">
+              Winter 2026 Season &bull; Reading, Berkshire
             </div>
           </div>
         </div>
@@ -109,10 +109,12 @@
         <div class="flex items-center gap-2">
           <label for="season-select" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Season</label>
           <select id="season-select" class="px-3 py-1.5 rounded-xl bg-rdu-surface border border-rdu-border text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-rdu-gold">
-            <option value="2026">2026 Season (Archive)</option>
-            <option value="2027">2027 Season (Demo &mdash; Live Scorecard Engine)</option>
+            <option value="2026">Winter 2026 (Archive)</option>
+            <option value="2027">Spring 2027 (Demo &mdash; Live Scorecard Engine)</option>
           </select>
         </div>
+        <span id="season-status-pill" class="text-[11px] font-semibold text-slate-400">Viewing Winter 2026 Archive &bull; Ends Dec 2026 &bull; Static 87-player leaderboard</span>
+      </div>
         <span id="season-status-pill" class="text-[11px] font-semibold text-slate-400">Viewing 2026 Archive &bull; Static 87-player leaderboard</span>
       </div>
 
@@ -223,9 +225,9 @@
     <section id="tab-fixtures" class="tab-panel hidden fade-in">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-rdu-gold">2026 Schedule</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-rdu-gold">RDU Schedule</span>
           <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white mt-1">Fixtures &amp; Results</h1>
-          <p class="text-sm text-slate-400 mt-1">Complete League and Cup results from 25-Aug through the 15-Dec Cup Final (Greyfriar 6&ndash;2 Butler).</p>
+          <p class="text-sm text-slate-400 mt-1">Complete League, Cup, and Top 8 Battle schedule. Winter 2026 Cup Final: Greyfriar 6&ndash;2 Butler.</p>
         </div>
       </div>
 
@@ -237,6 +239,7 @@
             <option value="All">All Competitions</option>
             <option value="League">League Matches Only</option>
             <option value="Cup">Cup Matches Only</option>
+            <option value="Top8">Top 8 Battle</option>
           </select>
         </div>
         <div>
@@ -263,8 +266,20 @@
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-rdu-gold">As of 08/12/26</span>
           <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white mt-1">Individual Leaderboard</h1>
-          <p class="text-sm text-slate-400 mt-1">All 87 registered Reading Darts Union players ranked by total individual points.</p>
+          <p class="text-sm text-slate-400 mt-1">All 87 registered Reading Darts Union players ranked by total individual points. Top 8 qualify for the end-of-season Top 8 Battle.</p>
         </div>
+      </div>
+
+      <!-- Top 8 Battle Highlight Card -->
+      <div class="bg-gradient-to-br from-rdu-card via-rdu-surface to-rdu-card border border-rdu-gold/40 rounded-2xl p-4 sm:p-5 mb-6 shadow-lg shadow-rdu-gold/5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-rdu-gold/15 border border-rdu-gold/40 text-[10px] font-black uppercase tracking-wider text-rdu-gold">Top 8 Battle</span>
+            <h2 class="text-base sm:text-lg font-black text-white">End-of-Season Qualifiers</h2>
+          </div>
+          <span class="text-xs font-semibold text-rdu-emerald">Qualified for Top 8 Battle</span>
+        </div>
+        <div id="top8-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
       </div>
 
       <!-- Search & Team Filter -->
@@ -316,7 +331,11 @@
       <div class="mb-6">
         <span class="text-xs font-bold uppercase tracking-widest text-rdu-gold">Hall of Champions</span>
         <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white mt-1">History &amp; Roll of Honour</h1>
-        <p class="text-sm text-slate-400 mt-1">Archive of Reading Darts Union League Champions, Cup Winners, and Individual Honours. Easily editable inside <code class="px-1.5 py-0.5 rounded bg-rdu-surface border border-rdu-border text-rdu-gold text-xs">historyData</code>.</p>
+        <p class="text-sm text-slate-400 mt-1">Archive of Reading Darts Union League Champions, Cup Winners, and Top 8 Battle Champions. Easily editable inside <code class="px-1.5 py-0.5 rounded bg-rdu-surface border border-rdu-border text-rdu-gold text-xs">historyData</code>.</p>
+        <div class="mt-3 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-rdu-surface border border-rdu-border text-xs text-slate-300">
+          <span class="w-2 h-2 rounded-full bg-rdu-gold shrink-0"></span>
+          <span>RDU runs <strong class="text-white">two seasons each calendar year</strong>: <strong class="text-rdu-emerald">Spring</strong> and <strong class="text-rdu-gold">Winter</strong> (named after when they finish).</span>
+        </div>
       </div>
 
       <div id="history-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -333,6 +352,7 @@
           <h2 id="modal-team-name" class="text-2xl font-black text-white leading-tight">Team Name</h2>
           <p id="modal-team-venue" class="text-sm text-slate-300 font-medium mt-1"></p>
           <p id="modal-team-address" class="text-xs text-slate-400 mt-0.5"></p>
+          <p id="modal-team-captain" class="text-xs font-bold text-rdu-gold mt-1.5"></p>
         </div>
         <button type="button" id="close-modal-btn" class="p-2 rounded-xl bg-rdu-card border border-rdu-border text-slate-400 hover:text-white hover:border-slate-500 transition" aria-label="Close modal">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -345,6 +365,23 @@
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           Open in Google Maps
         </a>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto flex-1">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-rdu-border">
+              <th class="py-2 px-2 text-center w-14">Rank</th>
+              <th class="py-2 px-2 text-left">Player</th>
+              <th class="py-2 px-2 text-right w-20">Points</th>
+            </tr>
+          </thead>
+          <tbody id="modal-squad-body" class="divide-y divide-rdu-border/50"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
   <!-- Match Scorecard Modal (Fixtures & Results) -->
   <div id="scorecard-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="sc-modal-title">
     <div class="w-full max-w-3xl bg-rdu-card border border-rdu-border rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
@@ -388,66 +425,22 @@
     });
 
     // =========================================================================
-    // 0. SEASON STATE & CONFIGURABLE INDIVIDUAL SCORING RULES (2027+)
-    // =========================================================================
-    var currentSeason = "2026";
-
-    // Tweak these values anytime to match the official RDU individual points formula.
-    var individualScoringRules = {
-      singlesWin: 3,   // points awarded to the winning player of a singles match
-      singlesLoss: 1,  // participation/loss point for a singles match
-      doublesWin: 2,   // points awarded to EACH player in a winning doubles pair
-      doublesLoss: 1,  // points awarded to EACH player in a losing doubles pair
-      legWon: 1,       // points per leg won (singles + doubles)
-      bonus180: 0      // optional bonus per 180 thrown
-    };
-
-    /*
-    ===========================================================================
-    HOW TO ADD A NEW WEEK'S SCORECARD (COPY & PASTE TEMPLATE FOR 2027+):
-    ---------------------------------------------------------------------------
-    {
-      date: "19-Jan",
-      type: "League",
-      label: "League Match",
-      home: "Greyfriar",
-      away: "Butler",
-      homeScore: 5, // Optional: auto-calculated from scorecard below if omitted
-      awayScore: 4,
-      scorecard: {
-        singles: [
-          { home: "Will Gilbert", away: "Simon Goswell", homeLegs: 2, awayLegs: 1 },
-          { home: "Ryan Davis", away: "Shane Lorriman", homeLegs: 2, awayLegs: 0 },
-          { home: "Toby 'Baby' Driver", away: "Ian Herbert", homeLegs: 1, awayLegs: 2 },
-          { home: "Oli Major", away: "Wayne Grantham", homeLegs: 2, awayLegs: 1 },
-          { home: "Rob Mackie", away: "Matthew Williams", homeLegs: 0, awayLegs: 2 },
-          { home: "Darren Coiley", away: "Danny Cook", homeLegs: 2, awayLegs: 1 }
-        ],
-        doubles: [
-          { home: ["Will Gilbert", "Ryan Davis"], away: ["Simon Goswell", "Ian Herbert"], homeLegs: 2, awayLegs: 0 },
-          { home: ["Toby 'Baby' Driver", "Oli Major"], away: ["Shane Lorriman", "Wayne Grantham"], homeLegs: 1, awayLegs: 2 },
-          { home: ["Rob Mackie", "Darren Coiley"], away: ["Matthew Williams", "Danny Cook"], homeLegs: 1, awayLegs: 2 }
-        ]
-      }
-    }
-    ===========================================================================
-    */
-
-    // =========================================================================
-    // 1. TEAMS DATA (All 8 Reading Darts Union clubs & Reading pub addresses)
+    // 1. TEAMS DATA (All 8 Reading Darts Union clubs, pub addresses & captains)
     // =========================================================================
     var teamsData = [
       {
         name: "Greyfriar",
         venue: "The Greyfriar",
         address: "Greyfriars Rd, Reading RG1 1PA",
+        captain: "Rob Mackie",
         accent: "from-emerald-500 to-teal-600",
-        note: "2026 Cup Champions"
+        note: "Winter 2026 Cup Champions"
       },
       {
         name: "Nags Head",
         venue: "The Nags Head",
         address: "5 Russell St, Reading RG1 7XD",
+        captain: "Josh Freeman",
         accent: "from-amber-500 to-orange-600",
         note: "Nags Head Home Venue"
       },
@@ -455,6 +448,7 @@
         name: "Nags Caravan Club",
         venue: "The Nags Head",
         address: "5 Russell St, Reading RG1 7XD",
+        captain: "Rich Somerville",
         accent: "from-yellow-400 to-amber-600",
         note: "Shares Venue with Nags Head"
       },
@@ -462,6 +456,7 @@
         name: "Castle Tap",
         venue: "The Castle Tap",
         address: "120 Castle St, Reading RG1 7RJ",
+        captain: "Ross Dall",
         accent: "from-sky-500 to-blue-600",
         note: "Castle St, Reading"
       },
@@ -469,13 +464,15 @@
         name: "Butler",
         venue: "The Butler",
         address: "85-91 Chatham St, Reading RG1 7DS",
+        captain: "Shane Lorriman",
         accent: "from-rose-500 to-red-600",
-        note: "2026 Cup Runners-Up"
+        note: "Winter 2026 Cup Runners-Up"
       },
       {
         name: "Biscuit Factory",
         venue: "Reading Biscuit Factory",
         address: "Queen's Walk, Reading RG1 7QE",
+        captain: "Noah Smith",
         accent: "from-purple-500 to-indigo-600",
         note: "Queen's Walk, Reading"
       },
@@ -483,6 +480,7 @@
         name: "Fox",
         venue: "The Fox & Hounds",
         address: "Gosbrook Rd, Caversham, Reading RG4 8EA",
+        captain: "Steve Hall",
         accent: "from-orange-500 to-red-600",
         note: "Shares Venue with Hounds"
       },
@@ -490,6 +488,7 @@
         name: "Hounds",
         venue: "The Fox & Hounds",
         address: "Gosbrook Rd, Caversham, Reading RG4 8EA",
+        captain: "Tyler Robb",
         accent: "from-lime-500 to-emerald-600",
         note: "Shares Venue with Fox"
       }
@@ -696,24 +695,27 @@
     // =========================================================================
     var historyData = [
       {
-        season: "2026 Season",
+        season: "Winter 2026",
         leagueChampion: "Greyfriar (Leaders as of 08/12)",
         cupWinner: "Greyfriar — beat Butler 6–2 (15-Dec Final)",
+        top8Winner: "Josh Lacunes & Top 8 Qualifiers",
         topScorer: "Josh Lacunes — 535 pts",
         status: "Champions Crowned"
       },
       {
-        season: "2025 Season",
-        leagueChampion: "Add 2025 League Champion",
-        cupWinner: "Add 2025 Cup Winner",
-        topScorer: "Add 2025 Top Individual",
+        season: "Spring 2026",
+        leagueChampion: "Add Spring 2026 League Champion",
+        cupWinner: "Add Spring 2026 Cup Winner",
+        top8Winner: "Add Spring 2026 Top 8 Battle Winner",
+        topScorer: "Add Spring 2026 Top Individual",
         status: "Archive"
       },
       {
-        season: "2024 Season",
-        leagueChampion: "Add 2024 League Champion",
-        cupWinner: "Add 2024 Cup Winner",
-        topScorer: "Add 2024 Top Individual",
+        season: "Winter 2025",
+        leagueChampion: "Add Winter 2025 League Champion",
+        cupWinner: "Add Winter 2025 Cup Winner",
+        top8Winner: "Add Winter 2025 Top 8 Battle Winner",
+        topScorer: "Add Winter 2025 Top Individual",
         status: "Archive"
       }
     ];
@@ -1112,9 +1114,9 @@
       container.innerHTML = groups.map(function (g) {
         var badgeCls = g.type === "Cup"
           ? "bg-rdu-gold/15 text-rdu-gold border-rdu-gold/40"
-          : "bg-rdu-emerald/15 text-rdu-emerald border-rdu-emerald/40";
-
-        var cardsHtml = g.matches.map(function (m) {
+          : (g.type === "Top8"
+            ? "bg-rdu-crimson/15 text-rdu-crimson border-rdu-crimson/40"
+            : "bg-rdu-emerald/15 text-rdu-emerald border-rdu-emerald/40");
           var isUpcoming = m.homeScore === null || m.awayScore === null;
           var isLeague = m.type === "League";
           var isFinal = m.label === "Cup Match - Finals";
@@ -1340,45 +1342,72 @@
       }).join("");
 
       countEl.textContent = isLive2027
-        ? "Showing " + filtered.length + " of " + sourcePlayers.length + " players (auto-calculated from 2027 Demo scorecards)"
-        : "Showing " + filtered.length + " of " + sourcePlayers.length + " players";
-    }
+        ? "Showing " + filtered.length + " of " + sourcePlayers.length + " players (auto-calculated from Spring 2027 Demo scorecards)"
+        : "Showing " + filtered.length + " of " + sourcePlayers.length + " players (Winter 2026 Archive)";
 
-    function renderLeaderboard() {
-      var query = document.getElementById("player-search").value.trim().toLowerCase();
-      var teamFilter = document.getElementById("player-team-filter").value;
-      var tbody = document.getElementById("leaderboard-body");
-      var countEl = document.getElementById("leaderboard-count");
-
-      var filtered = playersData.filter(function (p) {
-        if (teamFilter !== "All" && p.team !== teamFilter) return false;
-        if (query && p.name.toLowerCase().indexOf(query) === -1 && p.team.toLowerCase().indexOf(query) === -1) return false;
-        return true;
-      });
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = "<tr><td colspan=\"4\" class=\"py-8 px-4 text-center text-slate-400\">No players found matching your search.</td></tr>";
-        countEl.textContent = "Showing 0 of " + playersData.length + " players";
-        return;
+      var top8Grid = document.getElementById("top8-grid");
+      if (top8Grid) {
+        var top8 = sourcePlayers.slice(0, 8);
+        top8Grid.innerHTML = top8.map(function (p) {
+          var badgeTone = p.rank <= 3
+            ? "border-rdu-gold/50 bg-rdu-gold/10 text-rdu-gold"
+            : "border-rdu-border bg-rdu-surface text-slate-300";
+          return (
+            "<div class=\"flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border " + badgeTone + "\">" +
+              "<div class=\"flex items-center gap-2.5 min-w-0\">" +
+                "<span class=\"text-xs font-black w-5 text-center shrink-0\">" + p.rank + "</span>" +
+                "<div class=\"min-w-0\">" +
+                  "<div class=\"text-xs font-extrabold text-white truncate\">" + escapeHtml(p.name) + "</div>" +
+                  "<div class=\"text-[10px] text-slate-400 truncate\">" + escapeHtml(p.team) + "</div>" +
+                "</div>" +
+              "</div>" +
+              "<span class=\"text-xs font-black text-rdu-gold shrink-0\">" + p.points + "</span>" +
+            "</div>"
+          );
+        }).join("");
       }
 
-      tbody.innerHTML = filtered.map(function (p) {
-        var rankStyle = "text-slate-400 font-bold";
-        if (p.rank === 1) rankStyle = "text-rdu-gold font-black";
-        else if (p.rank <= 3) rankStyle = "text-rdu-emerald font-black";
-        else if (p.rank <= 8) rankStyle = "text-white font-bold";
+      if (filtered.length > 0 && teamFilter === "All" && !query) {
+        tbody.innerHTML = filtered.map(function (p) {
+          var rankStyle = "text-slate-400 font-bold";
+          if (p.rank === 1) rankStyle = "text-rdu-gold font-black";
+          else if (p.rank <= 3) rankStyle = "text-rdu-emerald font-black";
+          else if (p.rank <= 8) rankStyle = "text-white font-bold";
 
-        return (
-          "<tr class=\"hover:bg-rdu-surface/60 transition\">" +
-            "<td class=\"py-3 px-4 text-center " + rankStyle + "\">" + p.rank + "</td>" +
-            "<td class=\"py-3 px-4 font-semibold text-white\">" + escapeHtml(p.name) + "</td>" +
-            "<td class=\"py-3 px-4 text-slate-400\">" + escapeHtml(p.team) + "</td>" +
-            "<td class=\"py-3 px-4 text-right font-black text-rdu-gold\">" + p.points + "</td>" +
-          "</tr>"
-        );
-      }).join("");
+          var qBadge = p.rank <= 8
+            ? " <span class=\"ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-rdu-gold/15 text-rdu-gold border border-rdu-gold/30\">Top 8</span>"
+            : "";
 
-      countEl.textContent = "Showing " + filtered.length + " of " + playersData.length + " players";
+          var rowHtml = isLive2027
+            ? "<tr class=\"hover:bg-rdu-surface/60 transition" + (p.rank === 8 ? " border-b-2 border-b-rdu-gold/70" : "") + "\">" +
+                "<td class=\"py-3 px-3 text-center " + rankStyle + "\">" + p.rank + "</td>" +
+                "<td class=\"py-3 px-3 font-semibold text-white\">" + escapeHtml(p.name) + qBadge + "</td>" +
+                "<td class=\"py-3 px-3 text-slate-400\">" + escapeHtml(p.team) + "</td>" +
+                "<td class=\"py-3 px-2 text-center text-slate-300\">" + p.p + "</td>" +
+                "<td class=\"py-3 px-2 text-center font-semibold text-rdu-emerald\">" + p.w + "&ndash;" + p.l + "</td>" +
+                "<td class=\"py-3 px-2 text-center text-slate-300\">" + p.sW + "&ndash;" + p.sL + "</td>" +
+                "<td class=\"py-3 px-2 text-center text-slate-300\">" + p.dW + "&ndash;" + p.dL + "</td>" +
+                "<td class=\"py-3 px-2 text-center text-slate-400\">" + p.lf + "&ndash;" + p.la + "</td>" +
+                "<td class=\"py-3 px-4 text-right font-black text-rdu-gold\">" + p.points + "</td>" +
+              "</tr>"
+            : "<tr class=\"hover:bg-rdu-surface/60 transition" + (p.rank === 8 ? " border-b-2 border-b-rdu-gold/70" : "") + "\">" +
+                "<td class=\"py-3 px-4 text-center " + rankStyle + "\">" + p.rank + "</td>" +
+                "<td class=\"py-3 px-4 font-semibold text-white\">" + escapeHtml(p.name) + qBadge + "</td>" +
+                "<td class=\"py-3 px-4 text-slate-400\">" + escapeHtml(p.team) + "</td>" +
+                "<td class=\"py-3 px-4 text-right font-black text-rdu-gold\">" + p.points + "</td>" +
+              "</tr>";
+
+          if (p.rank === 8) {
+            rowHtml +=
+              "<tr class=\"bg-rdu-gold/10\">" +
+                "<td colspan=\"" + (isLive2027 ? "9" : "4") + "\" class=\"py-1.5 px-4 text-center text-[10px] font-black uppercase tracking-widest text-rdu-gold\">" +
+                  "&uarr; Qualified for Top 8 Battle &uarr;" +
+                "</td>" +
+              "</tr>";
+          }
+          return rowHtml;
+        }).join("");
+      }
     }
 
     function renderTeams() {
@@ -1394,7 +1423,8 @@
                 "<span class=\"shrink-0 px-2 py-0.5 rounded-full bg-rdu-surface border border-rdu-border text-[10px] font-bold text-slate-300\">" + squadCount + " players</span>" +
               "</div>" +
               "<div class=\"mt-3 text-sm font-semibold text-slate-200\">" + escapeHtml(t.venue) + "</div>" +
-              "<div class=\"text-xs text-slate-400 mt-0.5 flex-1\">" + escapeHtml(t.address) + "</div>" +
+              "<div class=\"text-xs text-slate-400 mt-0.5\">" + escapeHtml(t.address) + "</div>" +
+              "<div class=\"text-xs font-bold text-rdu-gold mt-2 flex-1\">Captain: " + escapeHtml(t.captain) + "</div>" +
               "<div class=\"mt-4 pt-3 border-t border-rdu-border/60 flex items-center justify-between text-xs\">" +
                 "<span class=\"text-rdu-emerald font-bold\">View Squad &rarr;</span>" +
                 "<span class=\"text-slate-500\">" + escapeHtml(t.note) + "</span>" +
@@ -1423,6 +1453,7 @@
       document.getElementById("modal-team-name").textContent = team.name;
       document.getElementById("modal-team-venue").textContent = team.venue;
       document.getElementById("modal-team-address").textContent = team.address;
+      document.getElementById("modal-team-captain").textContent = "Captain: " + team.captain;
       document.getElementById("modal-squad-count").textContent = squad.length + " Registered Players";
       document.getElementById("modal-maps-link").setAttribute("href", getMapsUrl(team));
 
@@ -1463,6 +1494,7 @@
             "<div class=\"space-y-2.5 pt-2 border-t border-rdu-border/60 text-sm\">" +
               "<div><div class=\"text-[11px] uppercase tracking-wider text-slate-400 font-bold\">League Champion</div><div class=\"font-bold text-rdu-gold mt-0.5\">" + escapeHtml(h.leagueChampion) + "</div></div>" +
               "<div><div class=\"text-[11px] uppercase tracking-wider text-slate-400 font-bold\">Cup Winner</div><div class=\"font-semibold text-rdu-emerald mt-0.5\">" + escapeHtml(h.cupWinner) + "</div></div>" +
+              "<div><div class=\"text-[11px] uppercase tracking-wider text-slate-400 font-bold\">Top 8 Battle</div><div class=\"font-semibold text-rdu-crimson mt-0.5\">" + escapeHtml(h.top8Winner || "TBC") + "</div></div>" +
               "<div><div class=\"text-[11px] uppercase tracking-wider text-slate-400 font-bold\">Individual Leader</div><div class=\"font-semibold text-white mt-0.5\">" + escapeHtml(h.topScorer) + "</div></div>" +
             "</div>" +
           "</div>"
@@ -1539,10 +1571,16 @@
         document.getElementById("season-select").addEventListener("change", function (e) {
           currentSeason = e.target.value;
           var pill = document.getElementById("season-status-pill");
+          var subtitle = document.getElementById("header-subtitle");
           if (pill) {
             pill.textContent = currentSeason === "2027"
-              ? "Viewing 2027 Demo • Live League & Individual tables from scorecards"
-              : "Viewing 2026 Archive • Static 87-player leaderboard";
+              ? "Viewing Spring 2027 Demo • Live League & Individual tables from scorecards"
+              : "Viewing Winter 2026 Archive • Ends Dec 2026 • Static 87-player leaderboard";
+          }
+          if (subtitle) {
+            subtitle.textContent = currentSeason === "2027"
+              ? "Spring 2027 Season (Demo) • Reading, Berkshire"
+              : "Winter 2026 Season • Reading, Berkshire";
           }
           populateFixtureFilters();
           renderLeagueTable();
